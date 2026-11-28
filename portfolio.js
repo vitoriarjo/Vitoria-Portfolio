@@ -789,10 +789,10 @@ if(c[1]){c[1].querySelectorAll('.ap-date').forEach(function(x){x.onclick=functio
 /* Métricas compartilhadas: valores observados, sem reclassificar hipóteses como resultados. */
 (function(){
   var METRICS = Object.freeze({
-    autoagendamentos: {value:'18 mil+', label:'Autoagendamentos realizados', period:'recorte do case', evidence:'observado'},
+    autoagendamentos: {value:'26,9 mil+', label:'Autoagendamentos realizados', period:'até 28/11/2026', evidence:'observado'},
     instalacoes: {value:'8.246', label:'Instalações concluídas', period:'ago–29/set/2026', evidence:'observado'},
-    taxaInstalacao: {value:'59,8%', label:'Conversão em instalação após autoagendamento', period:'recorte do case', evidence:'observado'},
-    primeiraAgenda: {value:'75,9%', label:'Sucesso no primeiro agendamento — autosserviço', period:'recorte do case', evidence:'observado'},
+    taxaInstalacao: {value:'59,41%', label:'Conversão em instalação após autoagendamento', period:'até 28/11/2026', evidence:'observado'},
+    primeiraAgenda: {value:'76,61%', label:'Sucesso no primeiro agendamento — autosserviço', period:'até 28/11/2026', evidence:'observado'},
     agendaAssistida: {value:'78,33%', label:'Sucesso na primeira agenda — fluxo assistido', period:'conferir recorte da fonte', evidence:'observado'}
   });
   document.querySelectorAll('[data-portfolio-metric]').forEach(function(el){
