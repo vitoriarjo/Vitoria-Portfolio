@@ -88,7 +88,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
   same(cv,legacy,'Aliases PDF idênticos');ok(cv.startsWith('%PDF-1.')&&cv.includes('/Count 2')&&cv.includes('%%EOF'),'PDF duas páginas');
   const offset=Number(cv.match(/startxref\s+(\d+)/)?.[1]);ok(cv.slice(offset,offset+4)==='xref','xref PDF');
   const xlines=cv.slice(offset).split('\n');for(let i=1;i<=9;i++){const pos=Number(xlines[i+2].slice(0,10));ok(cv.slice(pos).startsWith(i+' 0 obj'),'Objeto PDF '+i);}
-  ok(cv.includes('Product Manager | Governance, Automation & AI')&&cv.includes('18 mil autoagendamentos')&&cv.includes('8 entregas'),'Conteúdo CV');
+  ok(cv.includes('Product Manager | Governance, Automation & AI')&&cv.includes('26 mil autoagendamentos')&&cv.includes('8 entregas'),'Conteúdo CV');
   same((html.match(/href="CV_Vitoria_Araujo_PM_Pleno_PO_Senior_2026.pdf"/g)||[]).length,2,'Links CV');
   return {checks,cases:order.length,featured:3,metrics:6,filters:buttons.map(b=>({name:b.dataset.caseFilter,count:cards.filter(c=>b.dataset.caseFilter==='todos'||c.focus.split(/\s+/).includes(b.dataset.caseFilter)).length}))};
 }
