@@ -318,3 +318,8 @@
 @media(prefers-reduced-motion:reduce){
   #cases .case-card-v4,#cases .compact-case-card,#cases .case-curation-filter{transition:none!important;animation:none!important}
 }
+
+/* Reposicionamento: seis indicadores, com colunas equilibradas e sem alterar tokens existentes. */
+#impacto .impact-grid-curated{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){#impacto .impact-grid-curated{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#impacto .impact-grid-curated{grid-template-columns:minmax(0,1fr)}}
