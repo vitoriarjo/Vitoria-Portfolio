@@ -29,7 +29,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
   same(cards.filter(c=>c.featured).map(c=>c.slug),order.slice(0,3),'Destaques');
   same(cards.filter(c=>!c.featured).length,8,'Oito complementares');
   same((html.match(/class="impact-card-v3"/g)||[]).length,6,'Seis Big Numbers');
-  for(const metric of ['71h/mês','18 mil+','−82%','1,6M+'])ok(html.includes(metric),'Indicador ausente '+metric);
+  for(const metric of ['71h/mês','26,9 mil+','−82%','1,6M+'])ok(html.includes(metric),'Indicador ausente '+metric);
   ok(html.includes('Estratégia de produto, decisões orientadas por dados e impacto de negócio.'),'Hero');
   ok(html.includes('Product Manager · Governance, Automation &amp; AI'),'Cargo atual');
   ok(html.includes('squad de seis desenvolvedores'),'Liderança');
@@ -88,7 +88,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
   same(cv,legacy,'Aliases PDF idênticos');ok(cv.startsWith('%PDF-1.')&&cv.includes('/Count 2')&&cv.includes('%%EOF'),'PDF duas páginas');
   const offset=Number(cv.match(/startxref\s+(\d+)/)?.[1]);ok(cv.slice(offset,offset+4)==='xref','xref PDF');
   const xlines=cv.slice(offset).split('\n');for(let i=1;i<=9;i++){const pos=Number(xlines[i+2].slice(0,10));ok(cv.slice(pos).startsWith(i+' 0 obj'),'Objeto PDF '+i);}
-  ok(cv.includes('Product Manager | Governance, Automation & AI')&&cv.includes('18 mil autoagendamentos')&&cv.includes('8 entregas'),'Conteúdo CV');
+  ok(cv.includes('Product Manager | Governance, Automation & AI')&&cv.includes('26 mil autoagendamentos')&&cv.includes('8 entregas'),'Conteúdo CV');
   same((html.match(/href="CV_Vitoria_Araujo_PM_Pleno_PO_Senior_2026.pdf"/g)||[]).length,2,'Links CV');
   return {checks,cases:order.length,featured:3,metrics:6,filters:buttons.map(b=>({name:b.dataset.caseFilter,count:cards.filter(c=>b.dataset.caseFilter==='todos'||c.focus.split(/\s+/).includes(b.dataset.caseFilter)).length}))};
 }
