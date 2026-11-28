@@ -37,7 +37,7 @@
     if (!/^[a-z0-9-]+$/.test(slug)) return;
 
     const page = new URL(document.baseURI);
-    const root = /\/cases\/governanca-backlog\/(?:index\.html)?$/.test(page.pathname) ? new URL('../../', page) : new URL('./', page);
+    const root = /\/cases\/(?:governanca-backlog|governanca-automacao)\/(?:index\.html)?$/.test(page.pathname) ? new URL('../../', page) : new URL('./', page);
     const url = new URL(slug === 'novo-brisacliente' ? 'case-novo-brisacliente.html' : 'cases/' + slug + '/', root).href;
     const feedback = button.nextElementSibling;
     if (button.dataset.copyBusy === 'true') return;
