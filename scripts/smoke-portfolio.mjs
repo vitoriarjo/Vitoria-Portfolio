@@ -29,7 +29,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
   same(cards.filter(c=>c.featured).map(c=>c.slug),order.slice(0,3),'Destaques');
   same(cards.filter(c=>!c.featured).length,8,'Oito complementares');
   same((html.match(/class="impact-card-v3"/g)||[]).length,6,'Seis Big Numbers');
-  for(const metric of ['71h/mês','18 mil+','−82%','1,6M+'])ok(html.includes(metric),'Indicador ausente '+metric);
+  for(const metric of ['71h/mês','26,9 mil+','−82%','1,6M+'])ok(html.includes(metric),'Indicador ausente '+metric);
   ok(html.includes('Estratégia de produto, decisões orientadas por dados e impacto de negócio.'),'Hero');
   ok(html.includes('Product Manager · Governance, Automation &amp; AI'),'Cargo atual');
   ok(html.includes('squad de seis desenvolvedores'),'Liderança');
