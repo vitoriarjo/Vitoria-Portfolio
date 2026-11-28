@@ -22,7 +22,7 @@ Atualmente lidero uma squad de seis desenvolvedores em Governança de TI e Autom
 
 Minha trajetória inclui jornadas digitais em escala, autoagendamento, simplificação contratual, desenvolvimento de MVPs e lançamento de produtos SaaS B2B. Atuo com discovery, roadmap, priorização por valor, product analytics e stakeholder management.
 
-O LinkedIn não foi alterado nesta sprint. A proposta usa o cargo atual como Product Owner, conforme o contexto da atuação, e Product Manager como posicionamento profissional; confirmar o título formal antes da publicação, pois a versão anterior do CV apresentava Product Manager na experiência atual.
+O LinkedIn não foi alterado nesta sprint. A atuação atual é apresentada como Product Manager, conforme esclarecimento da titular do portfólio. O posicionamento também contempla vagas de Product Owner Sênior.
 
 ## Validação
 Executar `node scripts/smoke-portfolio.mjs`. O teste verifica sintaxe, arquivos e âncoras, 11 cards, numeração, sequência anterior/próximo, filtros em DOM simulado, metadados, analytics, compartilhamento, PDF e aliases. Validação visual em navegador desktop/mobile e do PDF hospedado permanece pendente.
