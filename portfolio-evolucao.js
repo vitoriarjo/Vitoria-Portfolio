@@ -1,4 +1,4 @@
-/* Sprint 08 — Curadoria única de dez cases; filtro e títulos sincronizados. */
+/* Sprint 08 — Curadoria de onze cases; filtro e títulos sincronizados. */
 (function () {
   "use strict";
   const root = document.getElementById("cases");
@@ -24,9 +24,9 @@
   };
   const original = {
     title: "Projetos em destaque",
-    description: "Três experiências-chave em governança, crescimento e estratégia de produto. Explore os dez projetos usando os filtros abaixo.",
+    description: "Três cases de estratégia, crescimento e lançamento de produto. Explore os onze projetos por competência.",
     otherTitle: "Outros projetos",
-    otherDescription: "Mais sete cases e recortes sobre estratégia, execução e Product Operations."
+    otherDescription: "Mais oito cases e recortes sobre automação, estratégia, execução e Product Operations."
   };
 
   function visibleCount(container) {
