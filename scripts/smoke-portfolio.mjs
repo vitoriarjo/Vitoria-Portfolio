@@ -19,7 +19,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   same(ids.length,new Set(ids).size,'IDs duplicados');
   for(const m of html.matchAll(/<a\b[^>]*href="#([^"]+)"/g)) ok(m[1]==='home'||ids.includes(m[1])||ids.includes('page-'+m[1]),'Âncora ausente '+m[1]);
-  const jsFiles=['portfolio.js','portfolio-evolucao.js','portfolio-a11y.js','portfolio-share.js','analytics.js'];
+  const jsFiles=['portfolio.js','portfolio-evolucao.js','portfolio-a11y.js','portfolio-share.js','analytics.js','portfolio-metrics.js'];
   for(const file of jsFiles){ok(exists(file),'JS ausente '+file);compile(read(file),file);checks++;}
   const section=html.slice(html.indexOf('<section id="cases">'),html.indexOf('<section class="method-section"'));
   ok(section.length>0,'Vitrine ausente');
@@ -33,7 +33,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
   ok(html.includes('Estratégia de produto, decisões orientadas por dados e impacto de negócio.'),'Hero');
   ok(html.includes('Product Manager · Governance, Automation &amp; AI'),'Cargo atual');
   ok(html.includes('squad de seis desenvolvedores'),'Liderança');
-  ok(html.includes('Product Manager Pleno')&&html.includes('PO Sênior'),'Vagas-alvo');
+  ok(html.includes('Product Manager')&&html.includes('Product Owner Sênior'),'Vagas-alvo');
   ok(!html.includes('Em busca de oportunidades como Product Manager Pleno'),'Objetivo não deve dominar a hero');
   ok(html.includes('data-evidence="estimated" id="page-case-troca-tecnologia"'),'Projeção preservada');
   ok(html.includes('src="data:image/webp;base64,'),'Foto preservada');
@@ -55,6 +55,7 @@ function validate(read, exists, compile, executeFilter, readBinary) {
     if(external[slug]){ok(view.includes('rel="canonical"'),'Canonical ausente '+slug);ok(view.includes('property="og:image"'),'OG ausente '+slug);}
     else {const redirect='cases/'+slug+'/index.html';ok(exists(redirect),'Permalink ausente '+slug);ok(read(redirect).includes('#case-'+slug),'Permalink incorreto '+slug);}
   }
+  const catalog=read('portfolio-metrics.js');ok(catalog.includes('28/11/2026')&&catalog.includes('16 mil+'),'Catálogo atualizado');ok(!read('portfolio.js').includes('8.246'),'Métrica histórica removida do runtime');
   const auto=read(external['governanca-automacao']),outis=read(external['governanca-backlog']);
   ok(auto.includes('71h/mês')&&auto.includes('5')&&auto.includes('8'),'Indicadores do case de automação');
   for(const v of ['71h/mês','71 horas/mês','5 automações','8 entregas'])ok(!outis.includes(v),'Indicador atribuído ao Outis: '+v);
