@@ -19,7 +19,7 @@
     frame.setAttribute('allow', 'encrypted-media; fullscreen; picture-in-picture');
     frame.setAttribute('referrerpolicy', 'no-referrer');
     frame.setAttribute('allowfullscreen', '');
-    frame.src = 'https://open.spotify.com/embed/playlist/6WO9rRMZjd1KRYA5D92AHw';
+    frame.src = 'https://open.spotify.com/embed/playlist/0IUpard8NxPQmUfSnPqfIx';
     panel.replaceChildren(frame);
     panel.hidden = false;
     button.setAttribute('aria-expanded', 'true');
