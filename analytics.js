@@ -60,6 +60,7 @@
 
   function sectionFor(el) {
     var section = el && el.closest ? el.closest('section') : null;
+    if (el && el.closest && el.closest('.beyond-product')) return 'beyond_product';
     if (el && el.closest && el.closest('.cs-case-nav')) return 'case_navigation';
     if (el && el.closest && el.closest('.case-card-v4')) return 'featured_cases';
     if (el && el.closest && el.closest('.compact-case-grid')) return 'other_cases';
@@ -76,6 +77,8 @@
     var action = el.getAttribute('data-track') || '';
     var href = el.getAttribute('href') || '';
 
+    if (action === 'playlist-player-open' || action === 'playlist-spotify-open') return 'playlist_opened';
+    if (action === 'playlist-player-close') return 'playlist_closed';
     if (action.indexOf('ver-case-') === 0) return 'case_opened';
     if (action.indexOf('filtrar-cases-') === 0) return 'case_filter_selected';
     if (action.indexOf('ler-artigo-') === 0) return 'insight_opened';
