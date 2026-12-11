@@ -70,6 +70,8 @@ for(const slug of migrated){
  check(read('sitemap.xml').includes('<loc>'+url+'</loc>'),'Sitemap '+slug);
 }
 check(!/<main\b[^>]*id="page-case-/.test(docs.get('index.html')),'Embedded case remains on Home');
+check(docs.get('index.html').length <= 120000,'Home HTML character budget exceeded');
+check((docs.get('index.html').match(/<a\b[^>]*data-case-focus=/g)||[]).length===9,'Home card count changed');
 const css=read('case-actions.css');
 const tokens=[...css.matchAll(/(--portfolio-editorial-[a-z-]+)\s*:/g)].map(x=>x[1]);
 check(tokens.length===11&&new Set(tokens).size===11,'Expected 11 unique editorial tokens');
