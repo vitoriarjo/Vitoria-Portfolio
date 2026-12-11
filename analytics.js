@@ -62,6 +62,8 @@
   function sectionFor(el) {
     var section = el && el.closest ? el.closest('section') : null;
     if (el && el.closest && el.closest('.beyond-product')) return 'beyond_product';
+    if (el && el.closest && el.closest('.recruiter-summary')) return 'case_summary';
+    if (el && el.closest && el.closest('.recruiter-contact')) return 'case_contact';
     if (el && el.closest && el.closest('.cs-case-nav')) return 'case_navigation';
     if (el && el.closest && el.closest('.case-reading-index, .case-quick-links, .case-reading-return')) return 'case_reading_navigation';
     if (el && el.closest && el.closest('.case-card-v4')) return 'featured_cases';
@@ -76,11 +78,42 @@
     return 'unknown';
   }
 
+  // Explicit professional channels; recommendation/article links are not intent.
+  function professionalChannel(el) {
+    if (!el || el.tagName !== 'A') return '';
+    var action = el.getAttribute('data-track') || '';
+    var href = el.getAttribute('href') || '';
+    if (action === 'baixar-cv' && /\.pdf(?:$|[?#])/i.test(href)) return 'cv';
+    if (action === 'linkedin' && /^https:\/\/(?:www\.)?linkedin\.com\/in\/[^/?#]+\/?(?:[?#].*)?$/i.test(href)) return 'linkedin';
+    if (/^mailto:/i.test(href)) return 'email';
+    if (/^https:\/\/wa\.me\//i.test(href)) return 'whatsapp';
+    return '';
+  }
+
+  function ctaProperties(el) {
+    var channel = professionalChannel(el);
+    if (!channel) return null;
+    var route = currentRoute();
+    var placement = sectionFor(el);
+    var view = pageType(route) === 'home' ? 'home' : route;
+    return {
+      portfolio_route: view,
+      portfolio_page_type: pageType(route),
+      intent_channel: channel,
+      intent_kind: channel === 'cv' ? 'cv_access' : 'contact_channel',
+      cta_placement: placement,
+      cta_id: view + ':' + placement + ':' + channel,
+      cta_variant: 's15',
+      ...(pageType(route) === 'case' ? {case_slug: route.slice(5)} : {})
+    };
+  }
+
   function eventFromElement(el) {
     var action = el.getAttribute('data-track') || '';
     var href = el.getAttribute('href') || '';
 
     if (action === 'case-section-jump') return 'case_section_selected';
+    if (action === 'contact-section-jump') return 'contact_section_selected';
     if (action === 'playlist-player-open' || action === 'playlist-spotify-open') return 'playlist_opened';
     if (action === 'playlist-player-close') return 'playlist_closed';
     if (action.indexOf('ver-case-') === 0) return 'case_opened';
@@ -104,15 +137,16 @@
       portfolio_route: route,
       portfolio_page_type: pageType(route),
       target_route: targetRoute,
-      measurement_version: 's08'
+      measurement_version: 's15'
     };
 
     if (action === 'case-section-jump' && pageType(route) === 'case') {
       var sectionKey = el.getAttribute('data-case-section') || '';
       if (/^[a-z0-9-]{1,100}$/.test(sectionKey)) props.case_section = sectionKey;
       props.case_slug = route.slice(5);
-      props.measurement_version = 's11';
+      props.measurement_version = 's15';
     }
+    if (pageType(route) === 'case') props.case_slug = route.slice(5);
     if (action && action.indexOf('ver-case-') === 0) {
       props.case_slug = action.replace('ver-case-', '');
       if (!props.target_route && caseSlugs.indexOf(props.case_slug) >= 0) props.target_route = 'case-' + props.case_slug;
@@ -130,7 +164,7 @@
   function capture(name, props) {
     try {
       if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.capture(name, Object.assign({measurement_version:'s08'}, props || {}));
+        window.posthog.capture(name, Object.assign({measurement_version:'s15'}, props || {}));
       }
     } catch (_) { /* analytics must not interrupt navigation */ }
   }
@@ -140,26 +174,74 @@
   var depthSeen = {};
   var depthRoute = '';
   var depthPending = false;
+  var depthMethod = 'initial';
+  var ctaObserver = null;
+  var ctaSeen = new Set();
+  var sectionObserver = null;
+  var sectionSeen = new Set();
+
+  function activeMain() {
+    return document.querySelector('.single-page-view.active') || document.querySelector('main');
+  }
+
+  // This is viewport reach, not continuous reading. Never synthesize skipped milestones.
   function measureDepth() {
     depthPending = false;
     var route = currentRoute();
     if (pageType(route) !== 'case' || depthRoute !== route || document.visibilityState === 'hidden') return;
-    var main = document.querySelector('.single-page-view.active') || document.querySelector('main');
+    var main = activeMain();
     if (!main) return;
     var rect = main.getBoundingClientRect();
     if (rect.height <= 0) return;
     var progress = Math.min(100, Math.max(0, (window.innerHeight - rect.top) / rect.height * 100));
-    [25,50,75,100].forEach(function (threshold) {
-      if (progress >= threshold - (threshold === 100 ? 0.1 : 0) && !depthSeen[threshold]) {
-        depthSeen[threshold] = true;
-        capture('case_depth_reached',{case_slug:route.slice(5),depth_percent:threshold,portfolio_route:route});
-      }
-    });
+    var threshold = [100,75,50,25].find(function(t){return progress >= t - (t === 100 ? 0.1 : 0);});
+    if (!threshold || depthSeen[threshold]) return;
+    depthSeen[threshold] = true;
+    capture('case_depth_reached',{case_slug:route.slice(5),depth_percent:threshold,portfolio_route:route,depth_method:depthMethod,depth_definition:'viewport_reach'});
   }
   function scheduleDepth() {
     if (depthPending) return;
     depthPending = true;
     window.requestAnimationFrame(measureDepth);
+  }
+  function markUserScroll() { depthMethod = 'user_scroll'; }
+  function markAnchor() { depthMethod = 'anchor_jump'; scheduleDepth(); }
+
+  function startExposureObservers(reset) {
+    if (ctaObserver) ctaObserver.disconnect();
+    if (sectionObserver) sectionObserver.disconnect();
+    if (reset) { ctaSeen = new Set(); sectionSeen = new Set(); }
+    if (document.visibilityState === 'hidden' || typeof IntersectionObserver === 'undefined') return;
+    var route = currentRoute();
+    var view = pageType(route) === 'home' ? 'home' : route;
+    var main = activeMain();
+    ctaObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || document.visibilityState === 'hidden') return;
+        var props = ctaProperties(entry.target);
+        if (!props || props.portfolio_route !== view || ctaSeen.has(props.cta_id)) return;
+        ctaSeen.add(props.cta_id);
+        capture('professional_cta_viewed',props);
+        ctaObserver.unobserve(entry.target);
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('a[data-track="baixar-cv"],a[data-track="linkedin"],a[href^="mailto:"],a[href^="https://wa.me/"]').forEach(function(el){
+      if (professionalChannel(el) && !el.closest('[inert], [hidden], [aria-hidden="true"]')) ctaObserver.observe(el);
+    });
+    if (pageType(route) !== 'case' || !main) return;
+    sectionObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var id = entry.target.id;
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || document.visibilityState === 'hidden' || currentRoute() !== route || sectionSeen.has(id)) return;
+        if (!/^[a-z0-9-]{1,100}$/.test(id)) return;
+        sectionSeen.add(id);
+        capture('case_section_exposed',{case_slug:route.slice(5),case_section:id,portfolio_route:route,exposure_definition:'heading_half_visible'});
+        sectionObserver.unobserve(entry.target);
+      });
+    },{threshold:0.5});
+    main.querySelectorAll('h2[id], .case-reading-target[id]:not(h2)').forEach(function(el){
+      if (el.matches('h2')) sectionObserver.observe(el);
+    });
   }
 
   function captureVirtualPageview() {
@@ -173,7 +255,7 @@
     lastPageviewKey = key;
 
     capture('$pageview', {
-      $current_url: window.location.origin + window.location.pathname + '#' + viewKey,
+      $current_url: window.location.origin + window.location.pathname + (pageType(route) === 'insight' ? '#' + viewKey : ''),
       portfolio_route: viewKey,
       portfolio_page_type: pageType(route)
     });
@@ -183,6 +265,8 @@
       if (pageType(route) === 'case') capture('case_viewed', {case_slug:route.slice(5),portfolio_route:route});
       depthSeen = {};
       depthRoute = viewKey;
+      depthMethod = pageType(route) === 'case' && window.location.hash ? 'anchor_jump' : 'initial';
+      startExposureObservers(true);
       scheduleDepth();
     }
   }
@@ -208,12 +292,11 @@
     var eventName = eventFromElement(el);
     if (eventName && window.posthog && typeof window.posthog.capture === 'function') {
       var props = eventProperties(el);
+      var cta = ctaProperties(el);
+      if (cta) Object.assign(props,cta);
+      if (eventName === 'case_section_selected') markAnchor();
       capture(eventName, props);
-      var action = el.getAttribute('data-track') || '';
-      var channel = eventName === 'cv_clicked' && action === 'baixar-cv' ? 'cv' :
-        eventName === 'linkedin_clicked' && action === 'linkedin' ? 'linkedin' :
-        eventName === 'email_clicked' ? 'email' : eventName === 'whatsapp_clicked' ? 'whatsapp' : '';
-      if (channel) capture('professional_intent_clicked', Object.assign({},props,{intent_channel:channel}));
+      if (cta) capture('professional_intent_clicked', Object.assign({},props,cta));
     }
 
     // pushState does not fire hashchange, so capture the new virtual page after the router runs.
@@ -224,9 +307,13 @@
 
   function queuePageview() { window.setTimeout(captureVirtualPageview, 0); }
   window.addEventListener('popstate', queuePageview);
-  window.addEventListener('hashchange', queuePageview);
+  window.addEventListener('hashchange', function(){ if (pageType(currentRoute()) === 'case') markAnchor(); queuePageview(); });
   window.addEventListener('scroll', scheduleDepth, {passive:true});
-  window.addEventListener('resize', scheduleDepth);
+  window.addEventListener('wheel', markUserScroll, {passive:true});
+  window.addEventListener('touchmove', markUserScroll, {passive:true});
+  window.addEventListener('keydown', function(e){if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key) && !e.target.closest('input,textarea,select,button,[contenteditable]')) markUserScroll();});
+  window.addEventListener('resize', function(){depthMethod='resize'; scheduleDepth();});
+  document.addEventListener('visibilitychange', function(){startExposureObservers(false); scheduleDepth();});
   // SDK queues captures before its network loader finishes; preserve first route.
   queuePageview();
 })();
