@@ -34,7 +34,7 @@
 
   var caseSlugs = ['autoagendamento','troca-tecnologia','voice-cloud','jornada-fibra','formalizacao','automacao-capacidade','release-governance','portfolio-product','governanca-backlog','novo-brisacliente','governanca-automacao','automacao-contratos'];
   var insightSlugs = ['mvp','priorizacao','rollout','pos-go-live'];
-  var homeAnchors = ['home','sobre','impacto','cases','metodo','experiencia','recomendacoes','insights','contato'];
+  var homeAnchors = ['home','sobre','impacto','cases','metodo','experiencia','recomendacoes','formacao','insights','contato'];
   function currentRoute() {
     if (/\/case-novo-brisacliente\.html$/i.test(window.location.pathname)) return 'case-novo-brisacliente';
     if (/\/cases\/governanca-backlog\/(?:index\.html)?$/i.test(window.location.pathname)) return 'case-governanca-backlog';
@@ -101,11 +101,12 @@
       portfolio_route: route,
       portfolio_page_type: pageType(route),
       target_route: targetRoute,
-      measurement_version: 's04'
+      measurement_version: 's08'
     };
 
     if (action && action.indexOf('ver-case-') === 0) {
       props.case_slug = action.replace('ver-case-', '');
+      if (!props.target_route && caseSlugs.indexOf(props.case_slug) >= 0) props.target_route = 'case-' + props.case_slug;
       props.case_type = el.getAttribute('data-case-type') || 'unknown';
     }
     if (action && action.indexOf('filtrar-cases-') === 0) {
@@ -120,7 +121,7 @@
   function capture(name, props) {
     try {
       if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.capture(name, Object.assign({measurement_version:'s04'}, props || {}));
+        window.posthog.capture(name, Object.assign({measurement_version:'s08'}, props || {}));
       }
     } catch (_) { /* analytics must not interrupt navigation */ }
   }
@@ -155,21 +156,21 @@
   function captureVirtualPageview() {
     if (!window.posthog || typeof window.posthog.capture !== 'function') return;
     var route = currentRoute();
-    var key = window.location.pathname + '#' + route;
+    var viewKey = pageType(route) === 'home' ? 'home' : route;
+    var key = window.location.pathname + '#' + viewKey;
 
     // Avoid double counting when popstate + hashchange fire together.
     if (key === lastPageviewKey) return;
     lastPageviewKey = key;
 
     capture('$pageview', {
-      $current_url: window.location.origin + window.location.pathname + '#' + route,
-      portfolio_route: route,
+      $current_url: window.location.origin + window.location.pathname + '#' + viewKey,
+      portfolio_route: viewKey,
       portfolio_page_type: pageType(route)
     });
-    var viewKey = pageType(route) === 'home' ? 'home' : route;
     if (viewKey !== lastViewKey) {
       lastViewKey = viewKey;
-      capture('portfolio_viewed', {portfolio_route:route, portfolio_page_type:pageType(route)});
+      capture('portfolio_viewed', {portfolio_route:viewKey, portfolio_page_type:pageType(route)});
       if (pageType(route) === 'case') capture('case_viewed', {case_slug:route.slice(5),portfolio_route:route});
       depthSeen = {};
       depthRoute = viewKey;
