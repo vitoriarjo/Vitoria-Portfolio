@@ -1,6 +1,7 @@
 /* Portfolio interactions extracted from index.html. */
 
 (function(){
+    if (window.__portfolioLegacyRedirect) return;
     try{
         var params=new URLSearchParams(window.location.search);
         if(params.get("internal")==="1") localStorage.setItem("portfolio_internal","1");
@@ -17,6 +18,7 @@
 (function(){
   const views = [...document.querySelectorAll('.single-page-view')];
   const home = document.getElementById('page-home');
+  if (!home || window.__portfolioLegacyRedirect) return;
 
   function setActiveView(view){
     views.forEach(v => {
