@@ -180,6 +180,30 @@ async function inspectCase(page,slug,route,width){
      assert.ok(!events.some(x=>['portfolio_viewed','professional_intent_clicked','professional_cta_viewed','case_section_exposed'].includes(x.name)));
      assert.equal(await page.evaluate(()=>localStorage.getItem('portfolio_internal')),'1');
    });
+   await run('s16 voluntary feedback separate from professional intent',async()=>{
+     for(const route of ['index.html','cases/portfolio-product/']){
+       await page.goto(url(route,'0'),{waitUntil:'domcontentloaded'});
+       const selector='a[data-track="discovery-feedback-open"]';
+       const feedback=page.locator(selector);
+       assert.equal(await feedback.count(),1);
+       await feedback.scrollIntoViewIfNeeded();
+       await feedback.waitFor({state:'visible'});
+       const href=await feedback.getAttribute('href');
+       assert.ok(href.startsWith('mailto:')&&href.includes('subject=')&&href.includes('body='));
+       await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='portfolio_viewed'));
+       const before=await page.evaluate(()=>window.__qaEvents.length);
+       await clickIsolated(selector);
+       await page.waitForFunction(start=>window.__qaEvents.slice(start).some(x=>x.name==='discovery_feedback_opened'),before);
+       const events=await page.evaluate(start=>window.__qaEvents.slice(start),before);
+       const click=events.filter(x=>x.name==='discovery_feedback_opened');
+       assert.equal(click.length,1);
+       assert.equal(click[0].props.discovery_version,'s16');
+       assert.equal(click[0].props.measurement_version,'s15');
+       assert.ok(!events.some(x=>['professional_intent_clicked','email_clicked'].includes(x.name)));
+       assert.ok(!JSON.stringify(click[0].props).includes('mailto:'));
+       assert.ok(!click[0].props.intent_channel&&!click[0].props.cta_id);
+     }
+   });
    await run('share and isolated analytics',async()=>{
     await page.goto(url('index.html','0'),{waitUntil:'domcontentloaded'});
     await page.locator('[data-track="ver-case-autoagendamento"][data-case-focus]').click();
