@@ -38,7 +38,11 @@
 
     const page = new URL(document.baseURI);
     const root = /\/cases\/(?:governanca-backlog|governanca-automacao|automacao-contratos)\/(?:index\.html)?$/.test(page.pathname) ? new URL('../../', page) : new URL('./', page);
-    const url = new URL(slug === 'novo-brisacliente' ? 'case-novo-brisacliente.html' : 'cases/' + slug + '/', root).href;
+    const standalone = new Set(['governanca-backlog', 'governanca-automacao', 'automacao-contratos']);
+    const embedded = new Set(['troca-tecnologia', 'autoagendamento', 'voice-cloud', 'jornada-fibra', 'formalizacao', 'automacao-capacidade', 'release-governance', 'portfolio-product']);
+    if (!standalone.has(slug) && !embedded.has(slug) && slug !== 'novo-brisacliente') return;
+    const destination = slug === 'novo-brisacliente' ? 'case-novo-brisacliente.html' : standalone.has(slug) ? 'cases/' + slug + '/' : 'index.html#case-' + slug;
+    const url = new URL(destination, root).href;
     const feedback = button.nextElementSibling;
     if (button.dataset.copyBusy === 'true') return;
     button.dataset.copyBusy = 'true';
