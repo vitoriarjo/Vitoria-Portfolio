@@ -1,0 +1,39 @@
+name: Portfolio QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static integrity and syntax
+        run: node scripts/qa-static.cjs
+      - name: Install isolated QA dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Run browser regressions
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-qa-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/qa-browser.cjs
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-qa-report
+          path: qa-results/
+          if-no-files-found: warn
