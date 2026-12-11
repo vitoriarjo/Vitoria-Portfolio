@@ -27,7 +27,7 @@
     title: "Projetos em destaque",
     description: "Cases de estratégia, crescimento e lançamento de produto. Explore os " + cards.length + " projetos por competência.",
     otherTitle: "Outros projetos",
-    otherDescription: "Mais " + (extra ? extra.querySelectorAll("[data-case-focus]").length : 0) + " cases e recortes sobre automação, estratégia, execução e Product Operations."
+    otherDescription: "Mais " + (extra ? extra.querySelectorAll("[data-case-focus]").length : 0) + " projetos sobre automação, estratégia, execução e Product Operations."
   };
 
   function visibleCount(container) {
@@ -65,7 +65,7 @@
       if (sectionDescription) sectionDescription.textContent = original.description;
       if (otherHeading) otherHeading.textContent = original.otherTitle;
       if (otherDescription) otherDescription.textContent = original.otherDescription;
-      if (status) status.textContent = "Exibindo todos os " + count + " cases e recortes.";
+      if (status) status.textContent = "Exibindo todos os " + count + " projetos.";
     } else {
       if (sectionHeading) sectionHeading.textContent = "Cases: " + labels[filter];
       if (sectionDescription) sectionDescription.textContent =
