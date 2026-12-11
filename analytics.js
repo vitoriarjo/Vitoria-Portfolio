@@ -63,6 +63,7 @@
     var section = el && el.closest ? el.closest('section') : null;
     if (el && el.closest && el.closest('.beyond-product')) return 'beyond_product';
     if (el && el.closest && el.closest('.cs-case-nav')) return 'case_navigation';
+    if (el && el.closest && el.closest('.case-reading-index, .case-quick-links, .case-reading-return')) return 'case_reading_navigation';
     if (el && el.closest && el.closest('.case-card-v4')) return 'featured_cases';
     if (el && el.closest && el.closest('.compact-case-grid')) return 'other_cases';
     if (el && el.closest && el.closest('.strategic-competency-grid')) return 'competencias';
@@ -79,6 +80,7 @@
     var action = el.getAttribute('data-track') || '';
     var href = el.getAttribute('href') || '';
 
+    if (action === 'case-section-jump') return 'case_section_selected';
     if (action === 'playlist-player-open' || action === 'playlist-spotify-open') return 'playlist_opened';
     if (action === 'playlist-player-close') return 'playlist_closed';
     if (action.indexOf('ver-case-') === 0) return 'case_opened';
@@ -105,6 +107,12 @@
       measurement_version: 's08'
     };
 
+    if (action === 'case-section-jump' && pageType(route) === 'case') {
+      var sectionKey = el.getAttribute('data-case-section') || '';
+      if (/^[a-z0-9-]{1,100}$/.test(sectionKey)) props.case_section = sectionKey;
+      props.case_slug = route.slice(5);
+      props.measurement_version = 's11';
+    }
     if (action && action.indexOf('ver-case-') === 0) {
       props.case_slug = action.replace('ver-case-', '');
       if (!props.target_route && caseSlugs.indexOf(props.case_slug) >= 0) props.target_route = 'case-' + props.case_slug;
