@@ -178,6 +178,7 @@
   var depthRoute = '';
   var depthPending = false;
   var depthMethod = 'initial';
+  var depthHash = '';
   var ctaObserver = null;
   var ctaSeen = new Set();
   var sectionObserver = null;
@@ -192,6 +193,7 @@
     depthPending = false;
     var route = currentRoute();
     if (pageType(route) !== 'case' || depthRoute !== route || document.visibilityState === 'hidden') return;
+    if (depthHash !== window.location.hash) { depthHash = window.location.hash; depthMethod = 'anchor_jump'; }
     var main = activeMain();
     if (!main) return;
     var rect = main.getBoundingClientRect();
@@ -268,7 +270,8 @@
       if (pageType(route) === 'case') capture('case_viewed', {case_slug:route.slice(5),portfolio_route:route});
       depthSeen = {};
       depthRoute = viewKey;
-      depthMethod = pageType(route) === 'case' && window.location.hash ? 'anchor_jump' : 'initial';
+      depthHash = window.location.hash;
+      depthMethod = pageType(route) === 'case' && depthHash ? 'anchor_jump' : 'initial';
       startExposureObservers(true);
       scheduleDepth();
     }
