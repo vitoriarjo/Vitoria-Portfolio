@@ -107,7 +107,7 @@
 #cases .case-curation-filter.is-active{background:#5A1F3C;color:#fff;border-color:#5A1F3C}
 #cases .case-curation-filter:focus-visible{outline:3px solid #A8396A;outline-offset:3px}
 #cases .case-curation-status{flex:1 0 100%;margin:1px 0 0;color:#876e79;font-size:11px}
-#cases [data-case-focus][hidden]{display:none!important}
+
 #cases .additional-cases[hidden]{display:none!important}
 #cases .cases-v3[hidden]{display:none!important}
 @media(max-width:700px){
