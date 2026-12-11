@@ -7,16 +7,16 @@ const axe=require.resolve('axe-core/axe.min.js');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:8765/';
 const routes=[
  ['governanca-automacao','cases/governanca-automacao/'],
- ['autoagendamento','index.html#case-autoagendamento'],
- ['voice-cloud','index.html#case-voice-cloud'],
- ['troca-tecnologia','index.html#case-troca-tecnologia'],
+ ['autoagendamento','cases/autoagendamento/'],
+ ['voice-cloud','cases/voice-cloud/'],
+ ['troca-tecnologia','cases/troca-tecnologia/'],
  ['governanca-backlog','cases/governanca-backlog/'],
  ['novo-brisacliente','case-novo-brisacliente.html'],
- ['jornada-fibra','index.html#case-jornada-fibra'],
- ['formalizacao','index.html#case-formalizacao'],
- ['portfolio-product','index.html#case-portfolio-product'],
- ['automacao-capacidade','index.html#case-automacao-capacidade'],
- ['release-governance','index.html#case-release-governance'],
+ ['jornada-fibra','cases/jornada-fibra/'],
+ ['formalizacao','cases/formalizacao/'],
+ ['portfolio-product','cases/portfolio-product/'],
+ ['automacao-capacidade','cases/automacao-capacidade/'],
+ ['release-governance','cases/release-governance/'],
  ['automacao-contratos','cases/automacao-contratos/']
 ];
 const failures=[], audit=[], runtimeErrors=[];
@@ -39,7 +39,7 @@ async function setup(browser,width){
   page.on('pageerror',err=>runtimeErrors.push({url:page.url(),error:String(err)}));
   return {context,page};
 }
-function active(page,route){return page.locator(route.includes('#')?'main.single-page-view.active':'#case-main');}
+function active(page){return page.locator('main.single-page-view.active, #case-main');}
 async function inspectCase(page,slug,route,width){
   await page.goto(url(route),{waitUntil:'domcontentloaded'});
   const main=active(page,route);
@@ -91,13 +91,26 @@ async function inspectCase(page,slug,route,width){
   }
   const {context,page}=await setup(browser,1024);
   try{
+   for(const [slug,route] of routes.filter(([s])=>["troca-tecnologia","autoagendamento","voice-cloud","jornada-fibra","formalizacao","automacao-capacidade","release-governance","portfolio-product"].includes(s))){
+    await run('legacy route '+slug,async()=>{
+      await page.goto(url('index.html#case-'+slug),{waitUntil:'domcontentloaded'});
+      await page.waitForURL(u=>u.pathname.endsWith('/'+route));
+      await active(page).locator('h1').waitFor({state:'visible'});
+      assert.equal(new URL(page.url()).searchParams.get('internal'),'1');
+      const id='page-case-'+slug+'-reading-index';
+      await page.goto(url('index.html#'+id),{waitUntil:'domcontentloaded'});
+      await page.waitForURL(u=>u.pathname.endsWith('/'+route)&&u.hash==='#'+id);
+      await page.locator('#'+id).waitFor({state:'visible'});
+    });
+   }
    await run('share and isolated analytics',async()=>{
     await page.goto(url('index.html','0'),{waitUntil:'domcontentloaded'});
     await page.locator('[data-track="ver-case-autoagendamento"][data-case-focus]').click();
+    await page.waitForURL(u=>u.pathname.endsWith('/cases/autoagendamento/'));
     const main=page.locator('#page-case-autoagendamento.active');
     await main.locator('h1').waitFor({state:'visible'});
     await main.locator('[data-share-case]').click();
-    await page.waitForFunction(()=>window.__qaCopied.includes('#case-autoagendamento'));
+    await page.waitForFunction(()=>window.__qaCopied.endsWith('/cases/autoagendamento/'));
     await main.locator('.case-reading-links a').first().click();
     await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='case_section_selected'&&x.props.case_slug==='autoagendamento'&&x.props.case_section));
     const events=await page.evaluate(()=>window.__qaEvents);
