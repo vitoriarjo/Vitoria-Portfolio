@@ -348,7 +348,7 @@
 @media(max-width:900px){
  .cs-hero-grid{grid-template-columns:1fr}
  .cs-trio{grid-template-columns:1fr;gap:24px}
- .cs-before-after{grid-template-columns:1fr}
+ .cs-before-after{grid-template-columns:minmax(0,1fr)}
  .cs-impl-timeline{grid-template-columns:1fr;gap:28px}
  .cs-impl-timeline:before{display:none}
  .cs-impl-step{display:grid;grid-template-columns:32px 1fr;align-items:start;gap:14px}
@@ -446,7 +446,7 @@
 .story-formal-before>span,.story-formal-after>span{font:750 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;color:#A8396A}
 .story-formal-before>div,.story-formal-after>div{display:flex;align-items:center;gap:9px;margin-top:18px;flex-wrap:wrap}
 .story-formal-before strong,.story-formal-after strong{padding:12px;border-radius:10px;background:#f6eef1;color:#64334b;font:650 12px/1.4 'Plus Jakarta Sans',sans-serif}
-.story-formal-before strong:nth-child(even){opacity:.6;border:1px dashed #bb9bae;background:#fff}
+.story-formal-before strong:nth-child(even){opacity:1;border:1px dashed #bb9bae;background:#fff}
 .story-formal-after{border-color:#b87399;background:#fff7fa}
 .story-formal-after strong{background:#5A1F3C;color:#fff}
 .story-formal-after i{font-style:normal;color:#A8396A}
@@ -498,3 +498,8 @@
 .case-page-shell{--case-ink:#5A1F3C;--case-accent:#A8396A;--case-text:#6B5560;--case-muted:#6B5560;--case-paper:#FDF6F8;--case-soft:#F7E4EC;font-family:'Plus Jakarta Sans',sans-serif}
 .case-page-shell h1,.case-page-shell h2,.case-page-shell h3{font-family:'Plus Jakarta Sans',sans-serif}
 .case-page-shell .btn,.case-page-shell button{border-radius:8px}
+
+/* Sprint 14.1: preserve the light rollout stage and wrap comparison text. */
+#page-case-autoagendamento .cs-rollout-step:first-child .cs-rollout-circle{color:#5a1f3c}
+#page-case-voice-cloud .cs-before-after-col{min-width:0}
+#page-case-voice-cloud .cs-before-after .cs-flow-step{white-space:normal;overflow-wrap:anywhere;min-width:0}
