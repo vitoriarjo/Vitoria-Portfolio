@@ -4,6 +4,7 @@
 */
 (function () {
   'use strict';
+  if (window.__portfolioLegacyRedirect) return;
 
   var POSTHOG_PROJECT_KEY = 'phc_CXJiN2bCyuXnh3YJXG49CSUf4pfEcoKJ9ZHw27AenaCi';
   var POSTHOG_API_HOST = 'https://us.i.posthog.com';
@@ -37,9 +38,8 @@
   var homeAnchors = ['home','sobre','impacto','cases','metodo','competencias','experiencia','recomendacoes','formacao','insights','contato'];
   function currentRoute() {
     if (/\/case-novo-brisacliente\.html$/i.test(window.location.pathname)) return 'case-novo-brisacliente';
-    if (/\/cases\/governanca-backlog\/(?:index\.html)?$/i.test(window.location.pathname)) return 'case-governanca-backlog';
-    if (/\/cases\/governanca-automacao\/(?:index\.html)?$/i.test(window.location.pathname)) return 'case-governanca-automacao';
-    if (/\/cases\/automacao-contratos\/(?:index\.html)?$/i.test(window.location.pathname)) return 'case-automacao-contratos';
+    var casePath = window.location.pathname.match(/\/cases\/([a-z0-9-]+)\/(?:index\.html)?$/i);
+    if (casePath && caseSlugs.indexOf(casePath[1]) >= 0) return 'case-' + casePath[1];
     var hash = (window.location.hash || '#home').replace(/^#/, '');
     var active = document.querySelector('.single-page-view.active');
     if (active && active.id !== 'page-home') {
