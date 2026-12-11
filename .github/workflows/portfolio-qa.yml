@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - name: Static integrity and syntax
         run: node scripts/qa-static.cjs
+      - name: Discovery aggregate report tests
+        run: node --test scripts/discovery-report.test.cjs
       - name: Install isolated QA dependencies
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1 axe-core@4.10.3
