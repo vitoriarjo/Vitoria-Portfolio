@@ -1,4 +1,4 @@
-/* Sprint 08 — Curadoria de onze cases; filtro e títulos sincronizados. */
+/* Sprint 08 — Curadoria de doze cases; filtro e títulos sincronizados. */
 (function () {
   "use strict";
   const root = document.getElementById("cases");
@@ -20,13 +20,14 @@
     todos: "Todos",
     estrategia: "Estratégia e decisões",
     growth: "Growth e impacto",
-    ops: "Product Operations"
+    ops: "Product Operations",
+    ai: "IA e automação"
   };
   const original = {
     title: "Projetos em destaque",
-    description: "Três cases de estratégia, crescimento e lançamento de produto. Explore os onze projetos por competência.",
+    description: "Três cases de estratégia, crescimento e lançamento de produto. Explore os doze projetos por competência.",
     otherTitle: "Outros projetos",
-    otherDescription: "Mais oito cases e recortes sobre automação, estratégia, execução e Product Operations."
+    otherDescription: "Mais nove cases e recortes sobre automação, estratégia, execução e Product Operations."
   };
 
   function visibleCount(container) {
