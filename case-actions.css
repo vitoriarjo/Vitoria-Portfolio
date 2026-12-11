@@ -60,3 +60,31 @@
 #case-main .case-identifier,.case-page-shell .case-identifier{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:30px;width:auto!important;max-width:100%;padding:6px 12px!important;background:#5a1f3c!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #5a1f3c!important;border-radius:999px!important;font:800 11px/1.45 'Plus Jakarta Sans',Arial,sans-serif!important;letter-spacing:.06em!important;opacity:1!important;visibility:visible!important;text-shadow:none!important;white-space:normal!important;overflow-wrap:anywhere;vertical-align:middle}
 #case-main .case-identifier-detail,.case-page-shell .case-identifier-detail{color:#70515f!important;vertical-align:middle;overflow-wrap:anywhere}
 @media(max-width:480px){#case-main .case-identifier-detail,.case-page-shell .case-identifier-detail{display:block!important;margin:0 0 14px!important}}
+
+/* Sprint 11 — recruiter reading system; keep prototype styles isolated. */
+.case-reading-index{margin-top:12px!important;margin-bottom:24px!important;min-width:0;scroll-margin-top:100px}
+.case-reading-disclosure{border:1px solid #ead0dc;border-radius:14px;background:#fff;min-width:0;overflow:visible}
+.case-reading-disclosure>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;cursor:pointer;list-style:none;font:800 14px/1.4 'Plus Jakarta Sans',Arial,sans-serif;color:#5a1f3c}
+.case-reading-disclosure>summary::-webkit-details-marker{display:none}
+.case-reading-disclosure>summary::after{content:"+";font-size:20px;line-height:1;color:#83264e}
+.case-reading-disclosure[open]>summary::after{content:"−"}
+.case-reading-count{margin-left:auto;font-size:11px;color:#70515f;font-weight:700;white-space:nowrap}
+.case-reading-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px 12px;border-top:1px solid #f3e4eb;padding-top:10px}
+.case-reading-links a{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 10px;border-radius:8px;min-width:0;font:700 12px/1.5 'Plus Jakarta Sans',Arial,sans-serif;color:#5a1f3c!important;text-decoration:none!important;overflow-wrap:anywhere}
+.case-reading-num{font-size:10px;color:#83264e;font-weight:800;flex:none}
+.case-reading-links a:hover,.case-quick-links a:hover,.case-reading-return a:hover{background:#f8e9f0}
+.case-reading-index :focus-visible,.case-quick-links a:focus-visible,.case-reading-return a:focus-visible{outline:3px solid #83264e;outline-offset:2px}
+.case-reading-target{scroll-margin-top:100px;overflow-wrap:break-word}
+.case-reading-target:focus,.case-reading-index:focus{outline:none}
+.case-quick-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;padding-top:10px;border-top:1px solid #eadde3}
+.case-quick-links a,.case-reading-return a{display:inline-flex;align-items:center;min-height:44px;gap:5px;padding:6px 8px;border-radius:7px;text-decoration:none!important;color:#83264e!important;font:800 12px/1.5 'Plus Jakarta Sans',Arial,sans-serif}
+.case-reading-return{display:flex;justify-content:flex-end;margin:0 0 10px}
+.case-page-shell .recruiter-summary .recruiter-summary-grid,#case-main .recruiter-summary .recruiter-summary-grid{gap:12px}
+.case-page-shell .recruiter-summary dd,#case-main .recruiter-summary dd{line-height:1.6}
+.case-page-shell .case-review-section .strategy-evidence-table-wrap,.case-page-shell .lab-table-wrap,#case-main .strategy-evidence-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.case-page-shell .strategy-evidence-table-wrap:focus-visible,.case-page-shell .lab-table-wrap:focus-visible{outline:3px solid #83264e;outline-offset:3px}
+.case-page-shell .cs-hero-tags,#case-main>.hero .tags,#case-main>header .tags,#case-main>header .chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.case-page-shell .cs-hero-tag,#case-main>header .tags>span,#case-main>header .chips>.chip{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+@media(min-width:1000px){#case-main .recruiter-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(max-width:900px){.case-reading-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.case-reading-links{grid-template-columns:minmax(0,1fr);gap:2px}.case-reading-disclosure>summary{padding:12px}.case-reading-index{margin-top:4px!important;margin-bottom:18px!important}.case-reading-target,.case-reading-index{scroll-margin-top:90px}.case-quick-links{gap:3px}.case-quick-links a{flex:1 1 140px}.case-reading-return{justify-content:flex-start}}
