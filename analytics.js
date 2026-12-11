@@ -294,7 +294,7 @@
       var props = eventProperties(el);
       var cta = ctaProperties(el);
       if (cta) Object.assign(props,cta);
-      if (eventName === 'case_section_selected') markAnchor();
+      if (eventName === 'case_section_selected') { props.portfolio_section = 'case_reading_navigation'; markAnchor(); }
       capture(eventName, props);
       if (cta) capture('professional_intent_clicked', Object.assign({},props,cta));
     }
@@ -311,7 +311,7 @@
   window.addEventListener('scroll', scheduleDepth, {passive:true});
   window.addEventListener('wheel', markUserScroll, {passive:true});
   window.addEventListener('touchmove', markUserScroll, {passive:true});
-  window.addEventListener('keydown', function(e){if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key) && !e.target.closest('input,textarea,select,button,[contenteditable]')) markUserScroll();});
+  window.addEventListener('keydown', function(e){if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key) && !(e.target.closest && e.target.closest('input,textarea,select,button,[contenteditable]'))) markUserScroll();});
   window.addEventListener('resize', function(){depthMethod='resize'; scheduleDepth();});
   document.addEventListener('visibilitychange', function(){startExposureObservers(false); scheduleDepth();});
   // SDK queues captures before its network loader finishes; preserve first route.
