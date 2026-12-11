@@ -25,7 +25,13 @@ function url(route,internal='1'){const u=new URL(route,base);u.searchParams.set(
 async function run(name,fn){try{await fn();scenarios++;console.log('PASS',name);}catch(e){failures.push({name,error:String(e)});console.error('FAIL',name,String(e));}}
 async function checkOverflow(page){
   const sizes=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-  assert.ok(sizes.scroll<=sizes.width+2,'Horizontal page overflow: '+JSON.stringify(sizes));
+  if(sizes.scroll>sizes.width+2){
+    const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>{
+      const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+      return r.width>0 && r.right>document.documentElement.clientWidth+2 && s.visibility!=='hidden' && s.display!=='none';
+    }).slice(0,12).map(el=>({tag:el.tagName,id:el.id,classes:String(el.getAttribute('class')||''),right:Math.round(el.getBoundingClientRect().right)})));
+    assert.fail('Horizontal page overflow: '+JSON.stringify({ ...sizes,offenders }));
+  }
 }
 async function setup(browser,width){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
