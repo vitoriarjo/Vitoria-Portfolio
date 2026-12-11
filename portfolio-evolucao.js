@@ -25,9 +25,9 @@
   };
   const original = {
     title: "Projetos em destaque",
-    description: "Cases de estratégia, crescimento e lançamento de produto. Explore os " + cards.length + " projetos por competência.",
+    description: "Cases de liderança, crescimento, lançamento e estratégia. Explore os " + cards.length + " projetos por competência.",
     otherTitle: "Outros projetos",
-    otherDescription: "Mais " + (extra ? extra.querySelectorAll("[data-case-focus]").length : 0) + " projetos sobre automação, estratégia, execução e Product Operations."
+    otherDescription: "Mais " + (extra ? extra.querySelectorAll("[data-case-focus]").length : 0) + " projetos sobre discovery, execução, experiência e Product Operations."
   };
 
   function visibleCount(container) {

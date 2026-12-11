@@ -34,7 +34,7 @@
 
   var caseSlugs = ['autoagendamento','troca-tecnologia','voice-cloud','jornada-fibra','formalizacao','automacao-capacidade','release-governance','portfolio-product','governanca-backlog','novo-brisacliente','governanca-automacao','automacao-contratos'];
   var insightSlugs = ['mvp','priorizacao','rollout','pos-go-live'];
-  var homeAnchors = ['home','sobre','impacto','cases','metodo','experiencia','recomendacoes','formacao','insights','contato'];
+  var homeAnchors = ['home','sobre','impacto','cases','metodo','competencias','experiencia','recomendacoes','formacao','insights','contato'];
   function currentRoute() {
     if (/\/case-novo-brisacliente\.html$/i.test(window.location.pathname)) return 'case-novo-brisacliente';
     if (/\/cases\/governanca-backlog\/(?:index\.html)?$/i.test(window.location.pathname)) return 'case-governanca-backlog';
@@ -65,6 +65,7 @@
     if (el && el.closest && el.closest('.cs-case-nav')) return 'case_navigation';
     if (el && el.closest && el.closest('.case-card-v4')) return 'featured_cases';
     if (el && el.closest && el.closest('.compact-case-grid')) return 'other_cases';
+    if (el && el.closest && el.closest('.strategic-competency-grid')) return 'competencias';
     if (el && el.closest && el.closest('.hero, .case-hero')) return 'hero';
     if (el && el.closest && el.closest('.reco-card, .reco-all-link')) return 'recommendations';
     if (section && section.id && homeAnchors.indexOf(section.id) >= 0) return section.id;
