@@ -10,9 +10,12 @@
   var POSTHOG_API_HOST = 'https://us.i.posthog.com';
 
   function isInternalBrowser() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('internal') === '1') {
+      try { localStorage.setItem('portfolio_internal', '1'); } catch (_) {}
+      return true;
+    }
     try {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('internal') === '1') localStorage.setItem('portfolio_internal', '1');
       if (params.get('internal') === '0') localStorage.removeItem('portfolio_internal');
       return localStorage.getItem('portfolio_internal') === '1';
     } catch (e) {
