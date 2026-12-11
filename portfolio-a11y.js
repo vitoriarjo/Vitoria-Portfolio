@@ -5,7 +5,7 @@
   const menu = document.getElementById('mobile-nav');
   const skipLink = document.getElementById('skip-content');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const HOME_ANCHORS = new Set(['sobre', 'impacto', 'cases', 'metodo', 'experiencia', 'recomendacoes', 'formacao', 'insights', 'contato']);
+  const HOME_ANCHORS = new Set(['sobre', 'impacto', 'cases', 'metodo', 'competencias', 'experiencia', 'recomendacoes', 'formacao', 'insights', 'contato']);
   let focusFrame = 0;
 
   function closeMenu() {
