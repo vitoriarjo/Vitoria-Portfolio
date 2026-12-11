@@ -109,6 +109,77 @@ async function inspectCase(page,slug,route,width){
       await page.locator('#'+id).waitFor({state:'visible'});
     });
    }
+   // Prevent external navigation/downloads while exercising the real event listener.
+   async function clickIsolated(selector){
+     await page.locator(selector).first().evaluate(el=>{
+       el.addEventListener('click',e=>e.preventDefault(),{once:true});
+       el.click();
+     });
+   }
+   await run('s15 direct contact, CTA exposure and exclusions',async()=>{
+     await page.goto(url('index.html','0'),{waitUntil:'domcontentloaded'});
+     await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='portfolio_viewed'&&x.props.measurement_version==='s15'));
+     await page.locator('.hero-actions [data-track="contact-section-jump"]').click();
+     await page.waitForURL(u=>u.hash==='#contato');
+     await page.locator('#contato a[data-track="linkedin"]').scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='professional_cta_viewed'&&x.props.cta_id==='home:contato:linkedin'));
+     await clickIsolated('#contato a[data-track="linkedin"]');
+     await clickIsolated('#contato a[data-track="baixar-cv"]');
+     await clickIsolated('#contato a[data-track="baixar-cv"]');
+     await clickIsolated('.reco-all-link');
+     await clickIsolated('[data-track="insight-linkedin-post"]');
+     const events=await page.evaluate(()=>window.__qaEvents);
+     const intent=events.filter(x=>x.name==='professional_intent_clicked');
+     assert.equal(intent.length,3,'Raw intent clicks; repeated CV clicks remain distinct');
+     assert.equal(intent.filter(x=>x.props.intent_channel==='cv'&&x.props.intent_kind==='cv_access').length,2);
+     assert.equal(intent.filter(x=>x.props.intent_channel==='linkedin'&&x.props.cta_placement==='contato'&&x.props.intent_kind==='contact_channel').length,1);
+     assert.ok(intent.every(x=>x.props.measurement_version==='s15'&&x.props.cta_variant==='s15'&&x.props.cta_id));
+     assert.equal(events.filter(x=>x.name==='professional_cta_viewed'&&x.props.cta_id==='home:contato:linkedin').length,1);
+     assert.equal(events.filter(x=>x.name==='portfolio_viewed').length,1,'Home anchor must not inflate views');
+     assert.ok(events.some(x=>x.name==='contact_section_selected'));
+     assert.ok(!intent.some(x=>/recommendation|insight/.test(x.props.portfolio_action||'')));
+     for(const x of intent)assert.ok(!JSON.stringify(x.props).includes('mailto:')&&!JSON.stringify(x.props).includes('wa.me/'));
+   });
+   await run('s15 case summary CTA and section exposure',async()=>{
+     await page.goto(url('cases/autoagendamento/','0'),{waitUntil:'domcontentloaded'});
+     const main=active(page);
+     const cv=main.locator('.case-quick-links a[data-track="baixar-cv"]');
+     await cv.scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='professional_cta_viewed'&&x.props.cta_id==='case-autoagendamento:case_summary:cv'));
+     await clickIsolated('.case-quick-links a[data-track="baixar-cv"]');
+     const h2=main.locator('h2[id]').first();
+     await h2.scrollIntoViewIfNeeded();
+     const id=await h2.getAttribute('id');
+     await page.waitForFunction(id=>window.__qaEvents.some(x=>x.name==='case_section_exposed'&&x.props.case_section===id),id);
+     const events=await page.evaluate(()=>window.__qaEvents);
+     assert.ok(events.some(x=>x.name==='professional_intent_clicked'&&x.props.case_slug==='autoagendamento'&&x.props.cta_id==='case-autoagendamento:case_summary:cv'));
+     assert.equal(events.filter(x=>x.name==='professional_cta_viewed'&&x.props.cta_id==='case-autoagendamento:case_summary:cv').length,1);
+     assert.equal(events.filter(x=>x.name==='case_section_exposed'&&x.props.case_section===id).length,1);
+   });
+   await run('s15 deep anchor does not fabricate earlier milestones',async()=>{
+     await page.goto(url('cases/autoagendamento/','0'),{waitUntil:'domcontentloaded'});
+     await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='case_viewed'));
+     const start=await page.evaluate(()=>window.__qaEvents.length);
+     await page.evaluate(()=>{
+       const target=document.querySelector('.recruiter-contact[id]');
+       location.hash=target.id;
+       window.scrollTo(0,document.documentElement.scrollHeight);
+     });
+     await page.waitForFunction(start=>window.__qaEvents.slice(start).some(x=>x.name==='case_depth_reached'&&x.props.depth_percent>=75&&x.props.depth_method==='anchor_jump'),start);
+     const events=await page.evaluate(start=>window.__qaEvents.slice(start),start);
+     const depths=events.filter(x=>x.name==='case_depth_reached');
+     assert.ok(!depths.some(x=>x.props.depth_percent===25||x.props.depth_percent===50),'Deep jump must not synthesize 25/50%');
+     assert.ok(depths.every(x=>x.props.depth_definition==='viewport_reach'));
+   });
+   await run('s15 internal exclusion persists across pages',async()=>{
+     await page.goto(url('index.html','1'),{waitUntil:'domcontentloaded'});
+     await clickIsolated('.hero-actions a[data-track="baixar-cv"]');
+     await page.goto(new URL('cases/autoagendamento/',base).href,{waitUntil:'domcontentloaded'});
+     await clickIsolated('.case-quick-links a[data-track="baixar-cv"]');
+     const events=await page.evaluate(()=>window.__qaEvents);
+     assert.ok(!events.some(x=>['portfolio_viewed','professional_intent_clicked','professional_cta_viewed','case_section_exposed'].includes(x.name)));
+     assert.equal(await page.evaluate(()=>localStorage.getItem('portfolio_internal')),'1');
+   });
    await run('share and isolated analytics',async()=>{
     await page.goto(url('index.html','0'),{waitUntil:'domcontentloaded'});
     await page.locator('[data-track="ver-case-autoagendamento"][data-case-focus]').click();

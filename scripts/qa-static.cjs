@@ -40,6 +40,10 @@ for(const [p,s] of docs){
     check((view.match(/<details class="case-reading-disclosure"/g)||[]).length===1,p+': index '+label);
     check(view.includes('class="recruiter-summary"'),p+': summary '+label);
     check(view.includes('data-share-case='),p+': share '+label);
+    const quick=view.match(/<div class="case-quick-links">[\s\S]*?<\/div>/)?.[0]||'';
+    const contact=view.match(/<div class="recruiter-contact-actions">[\s\S]*?<\/div>/)?.[0]||'';
+    const cvHref=html=>html.match(/<a\b[^>]*data-track="baixar-cv"[^>]*href="([^"]+)"[^>]*>/)?.[1];
+    check(!!cvHref(quick)&&cvHref(quick)===cvHref(contact),p+': CV shortcut missing or inconsistent '+label);
     for(const m of view.matchAll(/<a href="#([^"]+)" data-track="case-section-jump"/g)) check(localIds.includes(m[1]),p+': invalid reading link '+m[1]);
   }
   for(const m of s.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"[^>]*>/g)){
