@@ -15,6 +15,8 @@
     if (!href || href.charAt(0) !== '#') return;
     const target = document.getElementById(href.slice(1));
     if (!target) return;
+    const destinationIndex = target.querySelector('.case-reading-disclosure');
+    if (destinationIndex) destinationIndex.open = true;
     const disclosure = link.closest('.case-reading-disclosure');
     if (disclosure && !wide.matches) disclosure.open = false;
     // Embedded cases already have a router and accessible focus handling.

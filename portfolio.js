@@ -87,6 +87,7 @@
 
     // Rotas principais dos cases.
     if (value.startsWith('case-')) {
+      if (showCaseAnchor(value)) return;
       showRoute(value);
       return;
     }
