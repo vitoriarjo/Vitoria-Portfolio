@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const pages = ['index.html','case-novo-brisacliente.html','cases/governanca-backlog/index.html','cases/governanca-automacao/index.html','cases/automacao-contratos/index.html'];
+const migrated = ["troca-tecnologia","autoagendamento","voice-cloud","jornada-fibra","formalizacao","automacao-capacidade","release-governance","portfolio-product"];
+const pages = [...migrated.map(s=>'cases/'+s+'/index.html'),'index.html','case-novo-brisacliente.html','cases/governanca-backlog/index.html','cases/governanca-automacao/index.html','cases/automacao-contratos/index.html'];
 const read = p => fs.readFileSync(p,'utf8');
 const docs = new Map(pages.map(p=>[p,read(p)]));
 const ids = new Map([...docs].map(([p,s])=>[p,[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1])]));
@@ -24,12 +25,12 @@ for(const [p,s] of docs){
     const href=m[1];
     if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) continue;
     const [file,hash]=href.split('#');
-    if(!hash) continue;
-    const dest=file?path.posix.normalize(path.posix.join(path.posix.dirname(p),file.split('?')[0])):p;
-    if(!docs.has(dest)) continue;
+    let dest=file?path.posix.normalize(path.posix.join(path.posix.dirname(p),file.split('?')[0])):p;
+    if(dest.endsWith('/')) dest+='index.html';
+    if(file && !docs.has(dest)) {check(fs.existsSync(dest),p+': missing link '+href);continue;}
+    if(!docs.has(dest))continue;
     links++;
-    const targetIds=ids.get(dest);
-    check(targetIds.includes(hash)||targetIds.includes('page-'+hash),p+': missing '+href);
+    if(hash){const targetIds=ids.get(dest);check(targetIds.includes(hash)||targetIds.includes('page-'+hash),p+': missing '+href);}
   }
   const views=[...s.matchAll(/<main\b[^>]*id="(?:page-case-[^"]+|case-main)"[^>]*>[\s\S]*?<\/main>/g)];
   contents+=views.length;
@@ -49,13 +50,33 @@ for(const [p,s] of docs){
   }
 }
 check(contents===12,'Expected 12 contents, got '+contents);
+const legacy=read('legacy-case-routes.js');
+const match=legacy.match(/Object\.freeze\((\{[^\n]+\})\)/);
+check(!!match,'Missing legacy route map');
+const aliases=match?JSON.parse(match[1]):{};
+for(const [key,destination] of Object.entries(aliases)){
+ const [folder,hash]=destination.split('#');
+ const dest=folder+'index.html';
+ check(docs.has(dest),'Legacy path '+key);
+ if(hash&&docs.has(dest))check(ids.get(dest).includes(hash),'Legacy anchor '+key);
+}
+for(const slug of migrated){
+ const dest='cases/'+slug+'/index.html',s=docs.get(dest),url='https://vitoriarjo.github.io/Vitoria-Portfolio/cases/'+slug+'/';
+ check(aliases['case-'+slug]==='cases/'+slug+'/','Missing alias '+slug);
+ check(aliases['page-case-'+slug]==='cases/'+slug+'/','Missing page alias '+slug);
+ check(!s.includes('name="robots" content="noindex'),'Unexpected noindex '+slug);
+ check(s.includes('rel="canonical" href="'+url+'"'),'Canonical '+slug);
+ check(s.includes('aria-hidden="false"')&&!/<main[^>]*\binert\b/.test(s),'Inactive case '+slug);
+ check(read('sitemap.xml').includes('<loc>'+url+'</loc>'),'Sitemap '+slug);
+}
+check(!/<main\b[^>]*id="page-case-/.test(docs.get('index.html')),'Embedded case remains on Home');
 const css=read('case-actions.css');
 const tokens=[...css.matchAll(/(--portfolio-editorial-[a-z-]+)\s*:/g)].map(x=>x[1]);
 check(tokens.length===11&&new Set(tokens).size===11,'Expected 11 unique editorial tokens');
 for(const [,token] of css.matchAll(/var\((--portfolio-editorial-[a-z-]+)\)/g))check(tokens.includes(token),'Undefined token '+token);
 check(css.includes('-webkit-text-fill-color:var(--portfolio-editorial-surface)!important'),'Pill text fill regression');
-for(const p of ['analytics.js','portfolio.js','portfolio-a11y.js','portfolio-evolucao.js','portfolio-share.js','portfolio-metrics.js','case-reading.js']){
+for(const p of ['analytics.js','portfolio.js','portfolio-a11y.js','portfolio-evolucao.js','portfolio-share.js','portfolio-metrics.js','case-reading.js','legacy-case-routes.js','portfolio-clarity.js']){
   try{new vm.Script(read(p),{filename:p});}catch(e){failures.push(p+': '+e.message);}
 }
-console.log(JSON.stringify({documents:pages.length,contents,links,tokens:tokens.length,failures},null,2));
+console.log(JSON.stringify({documents:pages.length,contents,links,legacyAliases:Object.keys(aliases).length,tokens:tokens.length,failures},null,2));
 assert.equal(failures.length,0,'Static regression checks failed');
