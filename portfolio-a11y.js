@@ -5,7 +5,7 @@
   const menu = document.getElementById('mobile-nav');
   const skipLink = document.getElementById('skip-content');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const HOME_ANCHORS = new Set(['sobre', 'cases', 'experiencia', 'recomendacoes', 'insights']);
+  const HOME_ANCHORS = new Set(['sobre', 'impacto', 'cases', 'metodo', 'experiencia', 'recomendacoes', 'formacao', 'insights', 'contato']);
   let focusFrame = 0;
 
   function closeMenu() {
@@ -75,7 +75,7 @@
 
     if (event.defaultPrevented && !link.hasAttribute('data-route') && !link.hasAttribute('data-home-anchor')) return;
     // pushState in the main router does not emit hashchange; explicitly sync focus.
-    if (link.hasAttribute('data-route') || link.hasAttribute('data-home-anchor')) {
+    if (link.hasAttribute('data-route') || link.hasAttribute('data-home-anchor') || (link.getAttribute('href') || '').startsWith('#')) {
       queueFocus();
     }
   });

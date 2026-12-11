@@ -1,4 +1,4 @@
-/* Sprint 08 — Curadoria de doze cases; filtro e títulos sincronizados. */
+/* Curadoria de cases; totais derivados dos cards. */
 (function () {
   "use strict";
   const root = document.getElementById("cases");
@@ -25,9 +25,9 @@
   };
   const original = {
     title: "Projetos em destaque",
-    description: "Três cases de estratégia, crescimento e lançamento de produto. Explore os doze projetos por competência.",
+    description: "Cases de estratégia, crescimento e lançamento de produto. Explore os " + cards.length + " projetos por competência.",
     otherTitle: "Outros projetos",
-    otherDescription: "Mais nove cases e recortes sobre automação, estratégia, execução e Product Operations."
+    otherDescription: "Mais " + (extra ? extra.querySelectorAll("[data-case-focus]").length : 0) + " cases e recortes sobre automação, estratégia, execução e Product Operations."
   };
 
   function visibleCount(container) {
@@ -55,7 +55,7 @@
     if (featured) {
       featured.hidden = featuredCount === 0;
       featured.setAttribute("aria-label", filter === "todos"
-        ? "Três projetos em destaque"
+        ? featuredCount + " projetos em destaque"
         : featuredCount + " projetos em destaque relacionados a " + labels[filter]);
     }
     if (extra) extra.hidden = extraCount === 0;
@@ -72,7 +72,7 @@
         "Projetos relacionados à competência selecionada. Para ver o portfólio completo, escolha Todos.";
       if (otherHeading) otherHeading.textContent = featuredCount ? "Outros projetos relacionados" : "Projetos relacionados";
       if (otherDescription) otherDescription.textContent =
-        "Mais " + extraCount + " " + (extraCount === 1 ? "projeto" : "projetos") + " nesta competência.";
+        (featuredCount ? "Mais " : "") + extraCount + " " + (extraCount === 1 ? "projeto" : "projetos") + " nesta competência.";
       if (status) status.textContent = count
         ? "Exibindo " + count + " " + (count === 1 ? "case" : "cases") + " relacionados a " + labels[filter] + "."
         : "Nenhum case encontrado para " + labels[filter] + ". Selecione outro filtro.";
