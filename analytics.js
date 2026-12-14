@@ -86,6 +86,7 @@
     if (!el || el.tagName !== 'A') return '';
     var action = el.getAttribute('data-track') || '';
     var href = el.getAttribute('href') || '';
+    if (action === 'discovery-feedback-open') return '';
     if (action === 'baixar-cv' && /\.pdf(?:$|[?#])/i.test(href)) return 'cv';
     if (action === 'linkedin' && /^https:\/\/(?:www\.)?linkedin\.com\/in\/[^/?#]+\/?(?:[?#].*)?$/i.test(href)) return 'linkedin';
     if (/^mailto:/i.test(href)) return 'email';
@@ -115,6 +116,7 @@
     var action = el.getAttribute('data-track') || '';
     var href = el.getAttribute('href') || '';
 
+    if (action === 'discovery-feedback-open') return 'discovery_feedback_opened';
     if (action === 'case-section-jump') return 'case_section_selected';
     if (action === 'contact-section-jump') return 'contact_section_selected';
     if (action === 'playlist-player-open' || action === 'playlist-spotify-open') return 'playlist_opened';
@@ -301,6 +303,7 @@
       var cta = ctaProperties(el);
       if (cta) Object.assign(props,cta);
       if (eventName === 'case_section_selected') { props.portfolio_section = 'case_reading_navigation'; markAnchor(); }
+      if (eventName === 'discovery_feedback_opened') props.discovery_version = 's16';
       capture(eventName, props);
       if (cta) capture('professional_intent_clicked', Object.assign({},props,cta));
     }
