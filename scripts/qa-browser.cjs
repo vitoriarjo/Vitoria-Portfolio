@@ -308,7 +308,7 @@ async function inspectCase(page,slug,route,width){
  }finally{await browser.close();}
  fs.mkdirSync('qa-results',{recursive:true});
  fs.writeFileSync('qa-results/report.json',JSON.stringify({scenarios,failures,runtimeErrors,audit},null,2));
- const serious=audit.flatMap(a=>a.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({slug:a.slug,id:v.id,impact:v.impact})));
+ const serious=audit.flatMap(a=>a.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({slug:a.slug,id:v.id,impact:v.impact,nodes:v.nodes})));
  console.log(JSON.stringify({scenarios,failures,runtimeErrors,serious},null,2));
  if(failures.length||runtimeErrors.length||serious.length)process.exitCode=1;
 })().catch(error=>{console.error(error);process.exitCode=1;});
