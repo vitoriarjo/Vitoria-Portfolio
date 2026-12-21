@@ -6,13 +6,15 @@ Portfólio profissional de Product Management com cases de estratégia, growth, 
 
 ## Comece por aqui
 
+- [Troca de Tecnologia](cases/troca-tecnologia/index.html): estratégia, continuidade comercial e trade-offs.
+
 - [Governança e Automação](cases/governanca-automacao/index.html): liderança, priorização e IA.
 - [Autoagendamento](cases/autoagendamento/index.html): autonomia, adoção e rollout.
 - [Voice Cloud](cases/voice-cloud/index.html): escopo de MVP e lançamento comercial.
 
 ## Evidências
 
-Os cases distinguem resultados observados, contexto, entregas e hipóteses. Indicadores públicos possuem recortes e limitações; resultados coletivos não são atribuídos individualmente. O catálogo `portfolio-metrics.js` centraliza métricas autorizadas.
+Os cases distinguem resultados observados, contexto, entregas e hipóteses. Indicadores públicos possuem recortes e limitações; resultados coletivos não são atribuídos individualmente. O catálogo `portfolio-metrics.js` centraliza valores públicos vinculados na Home e nos cases. Ao atualizar um valor, atualize também o fallback HTML e revise período, denominador, contexto e ressalvas nos textos. O QA verifica a igualdade dos valores vinculados; não substitui revisão editorial de frases e diagramas.
 
 ## Evolução
 
