@@ -32,14 +32,18 @@
     if (view.id === 'page-home' && HOME_ANCHORS.has(hash)) {
       const section = document.getElementById(hash);
       if (section && view.contains(section)) {
-        focusElement(section.querySelector('h1, h2, h3') || section);
+        if (section.matches('details')) {
+          focusElement(section.querySelector('summary') || section);
+        } else {
+          focusElement(section.querySelector('h1, h2, h3') || section);
+        }
         return;
       }
     }
 
     const target = hash && document.getElementById(hash);
     if (target && target !== view && view.contains(target)) {
-      focusElement(target.querySelector('h1, h2, h3') || target);
+      focusElement(target.matches('details') ? (target.querySelector('summary') || target) : (target.querySelector('h1, h2, h3') || target));
       return;
     }
 
