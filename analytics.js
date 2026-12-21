@@ -65,7 +65,7 @@
   function sectionFor(el) {
     var section = el && el.closest ? el.closest('section') : null;
     if (el && el.closest && el.closest('.beyond-product')) return 'beyond_product';
-    if (el && el.closest && el.closest('.recruiter-summary')) return 'case_summary';
+    if (el && el.closest && el.closest('.recruiter-summary, .csd-hero .case-quick-links')) return 'case_summary';
     if (el && el.closest && el.closest('.recruiter-contact')) return 'case_contact';
     if (el && el.closest && el.closest('.cs-case-nav')) return 'case_navigation';
     if (el && el.closest && el.closest('.case-reading-index, .case-quick-links, .case-reading-return')) return 'case_reading_navigation';
