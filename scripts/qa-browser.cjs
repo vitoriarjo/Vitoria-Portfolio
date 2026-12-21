@@ -51,7 +51,7 @@ async function inspectCase(page,slug,route,width){
   const main=active(page,route);
   await main.locator('h1').waitFor({state:'visible'});
   await main.locator('.case-reading-disclosure').waitFor({state:'visible'});
-  if(['troca-tecnologia','governanca-automacao'].includes(slug)){
+  if(['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'].includes(slug)){
     assert.equal(await main.locator('.csd-hero').count(),1,slug+' shared hero');
     assert.deepEqual(await main.locator('.csd-facts dt').allTextContents(),['Meu papel','Período','Contexto']);
     const chapters=main.locator('.csd-chapters a');
