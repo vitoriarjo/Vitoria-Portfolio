@@ -93,6 +93,18 @@ async function inspectCase(page,slug,route,width){
     await run('home '+width,async()=>{
       await page.goto(url('index.html'),{waitUntil:'domcontentloaded'});
       await page.locator('#page-home.active h1').waitFor({state:'visible'});
+      const portrait=page.locator('.portrait-v3 img');
+      assert.equal(await portrait.count(),1);
+      await portrait.evaluate(img=>img.decode());
+      const image=await portrait.evaluate(img=>({width:img.naturalWidth,height:img.naturalHeight,priority:img.fetchPriority}));
+      assert.ok(image.width>0&&image.height>0,'Portrait loads');
+      assert.equal(image.priority,'high');
+      assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'favicon.svg');
+      const favicon=await page.request.get(new URL('favicon.svg',base).href);
+      assert.ok(favicon.ok(),'External favicon resolves');
+      assert.equal(await page.locator('link[rel="canonical"]').count(),1);
+      assert.ok((await page.locator('meta[property="og:image:alt"]').getAttribute('content')).trim());
+
       await checkOverflow(page);
       const cards=page.locator('#cases [data-case-focus]');
       assert.equal(await cards.count(),9);
@@ -114,6 +126,10 @@ async function inspectCase(page,slug,route,width){
         assert.equal(await page.locator('[data-case-filter="'+filter+'"]').getAttribute('aria-pressed'),'true');
       }
       assert.equal(await cards.evaluateAll(els=>els.every(el=>!el.hidden)),true,'All cases visible after reset');
+      await page.evaluate(()=>{location.hash='competencias'});
+      await page.waitForFunction(()=>document.activeElement===document.querySelector('#competencias > summary'));
+      await page.evaluate(()=>{location.hash='cases'});
+      await page.waitForFunction(()=>document.activeElement===document.querySelector('#cases h2'));
       const competencies=page.locator('#competencias');
       await competencies.locator('summary').click();
       assert.equal(await competencies.evaluate(el=>el.open),true,'Complementary evidence opens');
