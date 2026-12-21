@@ -38,7 +38,14 @@ for(const [p,s] of docs){
     const label=view.match(/<main\b[^>]*id="([^"]+)"/)?.[1];
     const localIds=[...view.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     check((view.match(/<details class="case-reading-disclosure"/g)||[]).length===1,p+': index '+label);
-    check(view.includes('class="recruiter-summary"'),p+': summary '+label);
+    const summaries=[...view.matchAll(/<aside\b[^>]*class="([^"]*)"[^>]*>[\s\S]*?<\/aside>/g)].filter(m=>m[1].split(/\s+/).includes('recruiter-summary'));
+    check(summaries.length===1,p+': summary '+label);
+    if(summaries.length===1&&summaries[0][1].split(/\s+/).includes('case-summary-editorial')){
+      const terms=[...summaries[0][0].matchAll(/<dt>([^<]+)<\/dt>/g)].map(m=>m[1]);
+      check(terms.join('|')==='Evidência|Problema|Minha contribuição|Decisão',p+': editorial summary order '+label);
+      check(/class="case-summary-evidence"/.test(summaries[0][0]),p+': evidence highlight '+label);
+      check(/class="case-evidence-link"/.test(summaries[0][0]),p+': evidence shortcut '+label);
+    }
     check(view.includes('data-share-case='),p+': share '+label);
     const quick=view.match(/<div class="case-quick-links">[\s\S]*?<\/div>/)?.[0]||'';
     const contact=view.match(/<div class="recruiter-contact-actions">[\s\S]*?<\/div>/)?.[0]||'';
