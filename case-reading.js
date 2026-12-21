@@ -6,6 +6,12 @@
   const wide = window.matchMedia('(min-width: 901px)');
   function applyViewport(){ indexes.forEach(index => { index.open = wide.matches; }); }
   applyViewport();
+  function openArtifactFromHash(){
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && target.matches('details.product-evidence-artifact')) target.open = true;
+  }
+  openArtifactFromHash();
+  window.addEventListener('hashchange', openArtifactFromHash);
   if (wide.addEventListener) wide.addEventListener('change', applyViewport);
   else if (wide.addListener) wide.addListener(applyViewport);
   document.addEventListener('click', function(event){
@@ -15,6 +21,7 @@
     if (!href || href.charAt(0) !== '#') return;
     const target = document.getElementById(href.slice(1));
     if (!target) return;
+    if (target.matches('details.product-evidence-artifact')) target.open = true;
     const destinationIndex = target.querySelector('.case-reading-disclosure');
     if (destinationIndex) destinationIndex.open = true;
     const disclosure = link.closest('.case-reading-disclosure');
