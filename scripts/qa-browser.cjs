@@ -51,6 +51,16 @@ async function inspectCase(page,slug,route,width){
   const main=active(page,route);
   await main.locator('h1').waitFor({state:'visible'});
   await main.locator('.case-reading-disclosure').waitFor({state:'visible'});
+  if(['troca-tecnologia','governanca-automacao'].includes(slug)){
+    assert.equal(await main.locator('.csd-hero').count(),1,slug+' shared hero');
+    assert.deepEqual(await main.locator('.csd-facts dt').allTextContents(),['Meu papel','Período','Contexto']);
+    const chapters=main.locator('.csd-chapters a');
+    assert.equal(await chapters.count(),6,slug+' editorial chapters');
+    for(const href of await chapters.evaluateAll(els=>els.map(el=>el.getAttribute('href')))){
+      assert.equal(await main.locator(href).count(),1,slug+' chapter target '+href);
+    }
+    await checkOverflow(page);
+  }
   const editorial=main.locator('.case-summary-editorial');
   if(['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'].includes(slug)){
     assert.equal(await editorial.count(),1,slug+' editorial summary');
