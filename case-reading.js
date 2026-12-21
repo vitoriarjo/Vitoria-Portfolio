@@ -2,13 +2,31 @@
 (function(){
   'use strict';
   const indexes = [...document.querySelectorAll('.case-reading-disclosure')];
-  if (!indexes.length) return;
+  const chapters = [...document.querySelectorAll('.csd-chapters a')];
+  if (!indexes.length && !chapters.length) return;
   const wide = window.matchMedia('(min-width: 901px)');
   function applyViewport(){ indexes.forEach(index => { index.open = wide.matches; }); }
   applyViewport();
   function openArtifactFromHash(){
     const target = document.getElementById(window.location.hash.slice(1));
     if (target && target.matches('details.product-evidence-artifact')) target.open = true;
+  }
+  function markChapter(){
+    const y = 140;
+    let active = chapters[0];
+    chapters.forEach(link => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target && target.getBoundingClientRect().top <= y) active = link;
+    });
+    chapters.forEach(link => { if(link === active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
+  }
+  if(chapters.length){
+    let pending = false;
+    const schedule = () => { if(!pending){ pending=true; requestAnimationFrame(() => {pending=false;markChapter();}); } };
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    window.addEventListener('hashchange',schedule);
+    markChapter();
   }
   openArtifactFromHash();
   window.addEventListener('hashchange', openArtifactFromHash);

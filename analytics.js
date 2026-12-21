@@ -247,7 +247,7 @@
       });
     },{threshold:0.5});
     main.querySelectorAll('h2[id], .case-reading-target[id]:not(h2)').forEach(function(el){
-      if (el.matches('h2')) sectionObserver.observe(el);
+      if (el.matches('h2, h3.case-reading-target')) sectionObserver.observe(el);
     });
   }
 
