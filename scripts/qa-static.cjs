@@ -73,6 +73,21 @@ for(const [p,s] of docs){
     check(fs.existsSync(file),p+': missing asset '+href);
   }
 }
+// Public metric values must match their static, no-JavaScript fallback.
+const metricSource=read('portfolio-metrics.js');
+const metricMatch=metricSource.match(/Object\.freeze\((\{[\s\S]*?\})\);/);
+check(!!metricMatch,'Missing public metric catalog');
+const metricCatalog=metricMatch?JSON.parse(metricMatch[1]):{};
+let metricBindings=0;
+for(const [p,html] of docs){
+  for(const m of html.matchAll(/<([a-z][a-z0-9]*)\b[^>]*data-portfolio-metric="([^"]+)"[^>]*>([^<]*)<\/\1>/g)){
+    metricBindings++;
+    const entry=metricCatalog[m[2]];
+    check(!!entry,p+': unknown metric '+m[2]);
+    if(entry)check(m[3]===entry.value,p+': stale metric fallback '+m[2]);
+  }
+}
+check(metricBindings>=25,'Expected at least 25 shared metric bindings');
 check(contents===12,'Expected 12 contents, got '+contents);
 const legacy=read('legacy-case-routes.js');
 const match=legacy.match(/Object\.freeze\((\{[^\n]+\})\)/);
