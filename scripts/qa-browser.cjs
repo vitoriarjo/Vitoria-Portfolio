@@ -50,12 +50,15 @@ async function inspectCase(page,slug,route,width){
   await page.goto(url(route),{waitUntil:'domcontentloaded'});
   const main=active(page,route);
   await main.locator('h1').waitFor({state:'visible'});
-  await main.locator('.case-reading-disclosure').waitFor({state:'visible'});
+  const curated=await main.locator('.csd-reading-layout').count()===1;
+  await main.locator(curated?'.csd-chapters':'.case-reading-disclosure').waitFor({state:'visible'});
   if(['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'].includes(slug)){
     assert.equal(await main.locator('.csd-hero').count(),1,slug+' shared hero');
     assert.deepEqual(await main.locator('.csd-facts dt').allTextContents(),['Meu papel','Período','Contexto']);
     const chapters=main.locator('.csd-chapters a');
     assert.equal(await chapters.count(),6,slug+' editorial chapters');
+    assert.equal(await main.locator('.case-reading-disclosure').count(),0,slug+' duplicate index removed');
+    assert.equal(await main.locator('.csd-chapter').count(),6,slug+' real chapters');
     for(const href of await chapters.evaluateAll(els=>els.map(el=>el.getAttribute('href')))){
       assert.equal(await main.locator(href).count(),1,slug+' chapter target '+href);
     }
@@ -65,13 +68,13 @@ async function inspectCase(page,slug,route,width){
   if(['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'].includes(slug)){
     assert.equal(await editorial.count(),1,slug+' editorial summary');
     assert.deepEqual(await editorial.locator('dt').allTextContents(),['Evidência','Problema','Minha contribuição','Decisão']);
-    const evidence=main.locator('.case-quick-links').locator('.case-evidence-link');
+    const evidence=main.locator('.csd-chapters a[href="#csd-chapter-5"]');
     const hash=await evidence.getAttribute('href');
     await evidence.click();
     await page.waitForURL(u=>u.hash===hash);
     await main.locator(hash).waitFor({state:'visible'});
     await checkOverflow(page);
-    const decision=main.locator('.case-quick-links a').filter({hasText:'Decisões de produto'});
+    const decision=main.locator('.csd-chapters a[href="#csd-chapter-4"]');
     const decisionHash=await decision.getAttribute('href');
     await decision.click();
     await page.waitForURL(u=>u.hash===decisionHash);
@@ -105,10 +108,12 @@ async function inspectCase(page,slug,route,width){
   assert.equal(colors.fg,'rgb(255, 255, 255)',slug+' pill foreground');
   assert.equal(colors.fill,'rgb(255, 255, 255)',slug+' pill fill');
   assert.equal(colors.opacity,'1',slug+' pill opacity');
-  const index=main.locator('.case-reading-disclosure');
-  assert.equal(await index.evaluate(el=>el.open),width>=901,slug+' default index state');
-  await main.locator('.case-quick-links a').first().click();
-  assert.equal(await index.evaluate(el=>el.open),true,slug+' index shortcut');
+  const index=main.locator(curated?'.csd-chapters':'.case-reading-disclosure');
+  if(!curated){
+    assert.equal(await index.evaluate(el=>el.open),width>=901,slug+' default index state');
+    await main.locator('.case-quick-links a').first().click();
+    assert.equal(await index.evaluate(el=>el.open),true,slug+' index shortcut');
+  }
   const first=index.locator('a').first();const hash=await first.getAttribute('href');
   await first.click();await page.waitForURL(u=>u.hash===hash);
   await main.locator('h1').waitFor({state:'visible'});
@@ -228,7 +233,7 @@ async function inspectCase(page,slug,route,width){
      await cv.scrollIntoViewIfNeeded();
      await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='professional_cta_viewed'&&x.props.cta_id==='case-autoagendamento:case_summary:cv'));
      await clickIsolated('.case-quick-links a[data-track="baixar-cv"]');
-     const h2=main.locator('h2[id]').first();
+     const h2=main.locator('h3.case-reading-target[id]').first();
      await h2.scrollIntoViewIfNeeded();
      const id=await h2.getAttribute('id');
      await page.waitForFunction(id=>window.__qaEvents.some(x=>x.name==='case_section_exposed'&&x.props.case_section===id),id);
@@ -293,7 +298,7 @@ async function inspectCase(page,slug,route,width){
     await main.locator('h1').waitFor({state:'visible'});
     await main.locator('[data-share-case]').click();
     await page.waitForFunction(()=>window.__qaCopied.endsWith('/cases/autoagendamento/'));
-    await main.locator('.case-reading-links a').first().click();
+    await main.locator('.csd-chapters a').first().click();
     await page.waitForFunction(()=>window.__qaEvents.some(x=>x.name==='case_section_selected'&&x.props.case_slug==='autoagendamento'&&x.props.case_section));
     const events=await page.evaluate(()=>window.__qaEvents);
     assert.equal(events.filter(x=>x.name==='case_viewed'&&x.props.case_slug==='autoagendamento').length,1);
