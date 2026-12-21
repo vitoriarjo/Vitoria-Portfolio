@@ -65,7 +65,7 @@
 .case-system .csd-role p{margin:0;line-height:1.75;color:var(--csd-text)}
 .case-system .csd-role ul{margin:0;padding-inline-start:20px;line-height:1.8;color:var(--csd-text)}
 .case-system .csd-chapter-heading{margin-bottom:4px}
-.case-system .csd-reading-body .csd-chapter>section{background:transparent}
+/* Retain each section's original surface to preserve foreground contrast. */
 .case-system .csd-reading-body .csd-chapter>section:not(:last-child){border-bottom:1px solid var(--csd-line)}
 .case-system .csd-reading-body .csd-chapter>section p{overflow-wrap:break-word}
 .case-system .csd-reading-body .csd-chapter>section>.wrap>p,.case-system .csd-reading-body .csd-chapter>section>.container>p{max-width:76ch}
