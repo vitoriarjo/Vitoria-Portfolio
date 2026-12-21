@@ -85,11 +85,32 @@ async function inspectCase(page,slug,route,width){
       await checkOverflow(page);
       const cards=page.locator('#cases [data-case-focus]');
       assert.equal(await cards.count(),9);
+      const featured=page.locator('#cases .strategic-featured > a');
+      assert.deepEqual(await featured.evaluateAll(els=>els.map(el=>el.dataset.track)),['ver-case-troca-tecnologia','ver-case-governanca-automacao','ver-case-autoagendamento','ver-case-voice-cloud']);
+      assert.equal(await page.locator('#impacto .impact-card-v3').count(),4);
+      const disclosure=page.locator('#cases .sprint20-filter');
+      const summary=disclosure.locator('summary');
+      assert.equal(await disclosure.evaluate(el=>el.open),false,'Filters initially collapsed');
+      assert.equal(await disclosure.locator('[data-case-filter="estrategia"]').isVisible(),false);
+      await summary.focus();
+      await summary.press('Enter');
+      assert.equal(await disclosure.evaluate(el=>el.open),true,'Keyboard opens filters');
+      await checkOverflow(page);
       for(const filter of ['estrategia','growth','ops','ai','todos']){
         await page.locator('[data-case-filter="'+filter+'"]').click();
         const states=await cards.evaluateAll((els,f)=>els.map(el=>({hidden:el.hidden,expected:f!=='todos'&&!el.dataset.caseFocus.split(/\s+/).includes(f)})),filter);
         assert.ok(states.every(s=>s.hidden===s.expected),'Filter '+filter);
+        assert.equal(await page.locator('[data-case-filter="'+filter+'"]').getAttribute('aria-pressed'),'true');
       }
+      await summary.click();
+      assert.equal(await disclosure.evaluate(el=>el.open),false,'Pointer closes filters');
+      assert.equal(await cards.evaluateAll(els=>els.every(el=>!el.hidden)),true,'All cases visible after reset');
+      const competencies=page.locator('#competencias');
+      await competencies.locator('summary').click();
+      assert.equal(await competencies.evaluate(el=>el.open),true,'Complementary evidence opens');
+      await checkOverflow(page);
+      await competencies.locator('summary').click();
+      assert.equal(await competencies.evaluate(el=>el.open),false);
       await checkOverflow(page);
     });
     for(const [slug,route] of routes)await run(slug+' '+width,()=>inspectCase(page,slug,route,width));
