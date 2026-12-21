@@ -11,6 +11,7 @@ const docs = new Map(pages.map(p=>[p,read(p)]));
 const ids = new Map([...docs].map(([p,s])=>[p,[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1])]));
 let links = 0, contents = 0;
 const failures = [];
+try { require('./case-templates.cjs').run(); } catch(e) { failures.push(e.message); }
 function check(condition,message){ if(!condition) failures.push(message); }
 for(const [p,s] of docs){
   check(new Set(ids.get(p)).size===ids.get(p).length,p+': duplicate IDs');

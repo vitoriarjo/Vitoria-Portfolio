@@ -19,3 +19,7 @@ Os cases distinguem resultados observados, contexto, entregas e hipóteses. Indi
 ## Evolução
 
 Site estático em HTML, CSS e JavaScript, publicado via GitHub Pages. Alterações devem preservar acessibilidade, navegação, links, instrumentação e privacidade; revisar os checks de CI antes de integrar à main.
+
+## Templates editoriais
+
+Os títulos e a navegação dos seis capítulos dos nove cases principais são definidos em `scripts/case-templates.cjs`. Após alterar os rótulos, execute `node scripts/case-templates.cjs --write` e revise o diff; `node scripts/case-templates.cjs` verifica consistência sem escrever arquivos. O conteúdo de cada case, seus IDs históricos, URLs, metadados e protótipos permanecem no HTML estático. Não há build obrigatório para publicar no GitHub Pages. Execute `node --test scripts/case-templates.test.cjs` e `node scripts/qa-static.cjs` antes do PR.
