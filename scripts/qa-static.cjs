@@ -38,6 +38,13 @@ for(const [p,s] of docs){
     const label=view.match(/<main\b[^>]*id="([^"]+)"/)?.[1];
     const localIds=[...view.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     const curated=view.includes('class="csd-reading-layout"');
+    if(curated){
+      check(!view.includes('class="cs-trio cs-trio-4"'),p+': repeated four-part overview removed');
+      if(view.includes('class="csd-role-section"')){
+        check((view.match(/class="csd-role-section"/g)||[]).length===1,p+': one role section');
+        check(view.includes('<h4>Responsabilidades</h4>'),p+': role responsibilities');
+      }
+    }
     check((view.match(/<details class="case-reading-disclosure"/g)||[]).length===(curated?0:1),p+': index '+label);
     if(curated){
       check((view.match(/class="csd-chapters"/g)||[]).length===1,p+': single chapter navigation');
