@@ -37,14 +37,20 @@ for(const [p,s] of docs){
   for(const [view] of views){
     const label=view.match(/<main\b[^>]*id="([^"]+)"/)?.[1];
     const localIds=[...view.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-    check((view.match(/<details class="case-reading-disclosure"/g)||[]).length===1,p+': index '+label);
+    const curated=view.includes('class="csd-reading-layout"');
+    check((view.match(/<details class="case-reading-disclosure"/g)||[]).length===(curated?0:1),p+': index '+label);
+    if(curated){
+      check((view.match(/class="csd-chapters"/g)||[]).length===1,p+': single chapter navigation');
+      check((view.match(/class="csd-chapter"/g)||[]).length===6,p+': six editorial chapters');
+      for(let i=1;i<=6;i++)check(localIds.includes('csd-chapter-'+i),p+': missing chapter '+i);
+    }
     const summaries=[...view.matchAll(/<aside\b[^>]*class="([^"]*)"[^>]*>[\s\S]*?<\/aside>/g)].filter(m=>m[1].split(/\s+/).includes('recruiter-summary'));
     check(summaries.length===1,p+': summary '+label);
     if(summaries.length===1&&summaries[0][1].split(/\s+/).includes('case-summary-editorial')){
       const terms=[...summaries[0][0].matchAll(/<dt>([^<]+)<\/dt>/g)].map(m=>m[1]);
       check(terms.join('|')==='Evidência|Problema|Minha contribuição|Decisão',p+': editorial summary order '+label);
       check(/class="case-summary-evidence"/.test(summaries[0][0]),p+': evidence highlight '+label);
-      check(/class="case-evidence-link"/.test(view),p+': evidence shortcut '+label);
+      check(curated ? view.includes('href="#csd-chapter-5"') : /class="case-evidence-link"/.test(view),p+': evidence navigation '+label);
     }
     check(view.includes('data-share-case='),p+': share '+label);
     const quick=view.match(/<div class="case-quick-links">[\s\S]*?<\/div>/)?.[0]||'';
