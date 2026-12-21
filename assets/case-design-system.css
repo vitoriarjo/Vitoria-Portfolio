@@ -57,3 +57,17 @@
 .case-system .csd-reading-body h3.case-reading-target{font:750 clamp(21px,2.6vw,29px)/1.3 var(--portfolio-editorial-font)!important;color:var(--csd-ink)!important}
 .case-system .csd-reading-body .section-head,.case-system .csd-reading-body .case-visual-head{max-width:100%}
 @media(max-width:1000px){.case-system .csd-reading-layout{display:block}.case-system .csd-reading-layout>.case-reading-index{position:static;margin:16px 0!important}.case-system .csd-chapters{display:flex;flex-direction:row;overflow-x:auto;scrollbar-width:thin;gap:4px;padding:4px 2px 8px}.case-system .csd-chapters li{flex:0 0 auto}.case-system .csd-chapters a{border-left:0;border-bottom:2px solid transparent;white-space:nowrap;padding:8px 10px}.case-system .csd-chapters a[aria-current="location"]{border-bottom-color:var(--portfolio-editorial-focus)}}
+
+/* Sprint 23.7 — readable editorial prose and compact role presentation. */
+.case-system .csd-context-lead{max-width:74ch;margin:12px 0 0;font-size:16px;line-height:1.75;color:var(--csd-text)}
+.case-system .csd-role{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);padding:20px 0;border-block:1px solid var(--csd-line)}
+.case-system .csd-role h3,.case-system .csd-role h4{margin:0 0 10px;color:var(--csd-ink);font-weight:750}
+.case-system .csd-role p{margin:0;line-height:1.75;color:var(--csd-text)}
+.case-system .csd-role ul{margin:0;padding-inline-start:20px;line-height:1.8;color:var(--csd-text)}
+.case-system .csd-chapter-heading{margin-bottom:4px}
+.case-system .csd-reading-body .csd-chapter>section{background:transparent}
+.case-system .csd-reading-body .csd-chapter>section:not(:last-child){border-bottom:1px solid var(--csd-line)}
+.case-system .csd-reading-body .csd-chapter>section p{overflow-wrap:break-word}
+.case-system .csd-reading-body .csd-chapter>section>.wrap>p,.case-system .csd-reading-body .csd-chapter>section>.container>p{max-width:76ch}
+.case-system .csd-reading-body .csd-chapter>section :is(.grid,.cards,.steps,.cs-trio){min-width:0}
+@media(max-width:640px){.case-system .csd-role{grid-template-columns:1fr;gap:16px}.case-system .csd-context-lead{font-size:15px}.case-system .csd-reading-body .csd-chapter>section{padding-block:20px!important}}
