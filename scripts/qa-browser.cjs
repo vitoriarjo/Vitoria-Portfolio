@@ -65,18 +65,18 @@ async function inspectCase(page,slug,route,width){
   if(['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'].includes(slug)){
     assert.equal(await editorial.count(),1,slug+' editorial summary');
     assert.deepEqual(await editorial.locator('dt').allTextContents(),['Evidência','Problema','Minha contribuição','Decisão']);
-    const evidence=editorial.locator('.case-evidence-link');
+    const evidence=main.locator('.case-quick-links').locator('.case-evidence-link');
     const hash=await evidence.getAttribute('href');
     await evidence.click();
     await page.waitForURL(u=>u.hash===hash);
     await main.locator(hash).waitFor({state:'visible'});
     await checkOverflow(page);
-    const decision=editorial.locator('a').filter({hasText:'Decisões de produto'});
+    const decision=main.locator('.case-quick-links a').filter({hasText:'Decisões de produto'});
     const decisionHash=await decision.getAttribute('href');
     await decision.click();
     await page.waitForURL(u=>u.hash===decisionHash);
     await main.locator(decisionHash).waitFor({state:'visible'});
-    const artifact=editorial.locator('a').filter({hasText:'Ver artefato'});
+    const artifact=main.locator('.case-quick-links a').filter({hasText:'Ver artefato'});
     if(await artifact.count()){
       const artifactHash=await artifact.getAttribute('href');
       await artifact.click();
