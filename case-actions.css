@@ -103,3 +103,17 @@
 @media(min-width:1000px){#case-main .recruiter-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 @media(max-width:900px){.case-reading-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.case-reading-links{grid-template-columns:minmax(0,1fr);gap:2px}.case-reading-disclosure>summary{padding:12px}.case-reading-index{margin-top:4px!important;margin-bottom:18px!important}.case-reading-target,.case-reading-index{scroll-margin-top:90px}.case-quick-links{gap:3px}.case-quick-links a{flex:1 1 140px}.case-reading-return{justify-content:flex-start}}
+
+/* Sprint 23.1 — evidence-led case summaries; scoped away from product demos */
+.case-summary-editorial{container-type:inline-size;border-left:1px solid var(--portfolio-editorial-border);padding:clamp(14px,2vw,22px)}
+.case-summary-editorial .recruiter-summary-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.case-summary-editorial .case-summary-evidence{padding:14px;background:var(--portfolio-editorial-blush);border:1px solid var(--portfolio-editorial-line);border-radius:10px}
+.case-summary-editorial .case-summary-evidence dt{color:var(--portfolio-editorial-focus);font-size:11px;letter-spacing:.045em;text-transform:uppercase}
+.case-summary-editorial .case-summary-evidence dd{font-weight:700;color:var(--portfolio-editorial-ink);line-height:1.6}
+.case-summary-editorial .case-quick-links{gap:4px 8px}
+.case-summary-editorial .case-quick-links .case-evidence-link{border:1px solid var(--portfolio-editorial-border);background:var(--portfolio-editorial-blush)}
+.case-summary-editorial .recruiter-summary-grid dd{max-width:75ch}
+@container (min-width:560px){.case-summary-editorial .recruiter-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.case-summary-editorial .case-summary-evidence{grid-column:1/-1}.case-summary-editorial .recruiter-summary-grid>div:last-child{grid-column:1/-1}}
+.product-evidence-artifact{scroll-margin-top:100px;min-width:0;max-width:100%;box-sizing:border-box}
+.product-evidence-artifact>summary:focus-visible,.product-evidence-artifact [role="region"]:focus-visible{outline:3px solid var(--portfolio-editorial-focus);outline-offset:3px}
+@media(max-width:600px){.case-summary-editorial .case-quick-links a{flex:1 1 130px}.product-evidence-artifact{scroll-margin-top:90px}}
