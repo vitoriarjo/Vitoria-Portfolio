@@ -362,3 +362,14 @@
 .strategic-competency-card:hover{border-color:#a8396a;background:#fff9fb}
 .strategic-competency-card:focus-visible{outline:3px solid #83264e;outline-offset:3px}
 @media(max-width:700px){#page-home .cases-v3.strategic-featured,.strategic-competency-grid{grid-template-columns:minmax(0,1fr)}#page-home .strategic-competencies{padding:40px 0}#impacto .strategic-impact-group .impact-grid-curated{grid-template-columns:minmax(0,1fr)!important}#impacto .strategic-impact-group .impact-card-v3{border-left:0!important;border-bottom:1px solid #eadde3!important}#impacto .strategic-impact-group .impact-card-v3:last-child{border-bottom:0!important}}
+
+/* Sprint 20 — home information architecture */
+#impacto .strategic-impact-group .sprint20-impact-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-home .sprint20-disclosure{margin:16px 0 24px;border:1px solid #eadde3;border-radius:14px;background:#fff9fb;padding:0 16px}
+#page-home .sprint20-disclosure>summary{cursor:pointer;min-height:44px;padding:13px 0;color:#5a1f3c;font-weight:700;font-size:14px;line-height:1.5}
+#page-home .sprint20-disclosure>summary:focus-visible{outline:3px solid #83264e;outline-offset:3px}
+#cases .sprint20-filter .case-curation{margin:0 0 16px;padding:16px;border:0;background:transparent}
+#page-home .sprint20-competencies{margin-top:24px;scroll-margin-top:100px}
+#page-home .sprint20-competencies .strategic-competency-grid{padding:4px 0 16px}
+@media(max-width:1050px){#impacto .strategic-impact-group .sprint20-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#impacto .strategic-impact-group .sprint20-impact-grid{grid-template-columns:minmax(0,1fr)}#page-home .sprint20-disclosure{padding-inline:12px}}
