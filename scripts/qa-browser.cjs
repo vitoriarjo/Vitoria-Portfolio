@@ -54,6 +54,17 @@ async function inspectCase(page,slug,route,width){
   await checkOverflow(page);
   const pill=main.locator('.case-identifier').first();
   await pill.waitFor({state:'visible'});
+  const sequence=['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'];
+  const position=sequence.indexOf(slug);
+  if(position>=0){
+    assert.ok((await pill.innerText()).trim().startsWith(String(position+1).padStart(2,'0')),slug+' case numbering');
+    const nav=main.locator('.case-sequence');
+    const prev=nav.locator('.is-prev'),next=nav.locator('.is-next');
+    assert.equal(await prev.count(),position===0?0:1,slug+' previous link count');
+    assert.equal(await next.count(),position===sequence.length-1?0:1,slug+' next link count');
+    if(position>0)assert.ok((await prev.getAttribute('href')).includes(sequence[position-1]),slug+' previous route');
+    if(position<sequence.length-1)assert.ok((await next.getAttribute('href')).includes(sequence[position+1]),slug+' next route');
+  }
   const colors=await pill.evaluate(el=>{const s=getComputedStyle(el);return {bg:s.backgroundColor,fg:s.color,fill:s.webkitTextFillColor,opacity:s.opacity};});
   assert.equal(colors.bg,'rgb(90, 31, 60)',slug+' pill background');
   assert.equal(colors.fg,'rgb(255, 255, 255)',slug+' pill foreground');
@@ -88,13 +99,13 @@ async function inspectCase(page,slug,route,width){
       const featured=page.locator('#cases .strategic-featured > a');
       assert.deepEqual(await featured.evaluateAll(els=>els.map(el=>el.dataset.track)),['ver-case-troca-tecnologia','ver-case-governanca-automacao','ver-case-autoagendamento','ver-case-voice-cloud']);
       assert.equal(await page.locator('#impacto .impact-card-v3').count(),4);
-      const disclosure=page.locator('#cases .sprint20-filter');
-      const summary=disclosure.locator('summary');
-      assert.equal(await disclosure.evaluate(el=>el.open),false,'Filters initially collapsed');
-      assert.equal(await disclosure.locator('[data-case-filter="estrategia"]').isVisible(),false);
-      await summary.focus();
-      await summary.press('Enter');
-      assert.equal(await disclosure.evaluate(el=>el.open),true,'Keyboard opens filters');
+      assert.deepEqual(await cards.locator('.case-index').allTextContents(),['01','02','03','04','05','06','07','08','09']);
+      const filters=page.locator('#case-curation-controls');
+      assert.equal(await filters.isVisible(),true,'Filters visible without expansion');
+      const strategy=filters.locator('[data-case-filter="estrategia"]');
+      await strategy.focus();
+      await strategy.press('Enter');
+      assert.equal(await strategy.getAttribute('aria-pressed'),'true','Keyboard activates filter');
       await checkOverflow(page);
       for(const filter of ['estrategia','growth','ops','ai','todos']){
         await page.locator('[data-case-filter="'+filter+'"]').click();
@@ -102,8 +113,6 @@ async function inspectCase(page,slug,route,width){
         assert.ok(states.every(s=>s.hidden===s.expected),'Filter '+filter);
         assert.equal(await page.locator('[data-case-filter="'+filter+'"]').getAttribute('aria-pressed'),'true');
       }
-      await summary.click();
-      assert.equal(await disclosure.evaluate(el=>el.open),false,'Pointer closes filters');
       assert.equal(await cards.evaluateAll(els=>els.every(el=>!el.hidden)),true,'All cases visible after reset');
       const competencies=page.locator('#competencias');
       await competencies.locator('summary').click();
