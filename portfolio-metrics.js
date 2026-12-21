@@ -76,5 +76,26 @@
     "period": "contexto da atuação 2025–2026",
     "source": "Histórico profissional",
     "evidence": "contexto"
+  },
+  "trocaConversao": {
+    "value": "~73%",
+    "label": "Orçamentos com troca convertidos em venda",
+    "period": "até 09/12/2026",
+    "source": "Acompanhamento comercial consolidado; base parcialmente em validação",
+    "evidence": "observado"
+  },
+  "trocaManutencao": {
+    "value": "~93%",
+    "label": "Vendas assinadas tratadas mantidas no pré-contrato",
+    "period": "até 09/12/2026",
+    "source": "Acompanhamento comercial consolidado; base parcialmente em validação",
+    "evidence": "observado"
+  },
+  "telasFluxo": {
+    "value": "17 → 3",
+    "label": "Telas obrigatórias de contrato",
+    "period": "2026",
+    "source": "Comparação dos fluxos de formalização",
+    "evidence": "entrega"
   }
 });document.querySelectorAll('[data-portfolio-metric]').forEach(el=>{const m=metrics[el.dataset.portfolioMetric];if(!m)return;el.textContent=m.value;el.title=[m.label,m.period,m.source,m.evidence].join(' · ');});})();
