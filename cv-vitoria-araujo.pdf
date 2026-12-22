@@ -1,284 +1,99 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R 7 0 R] /Count 2 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+<<
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
 endobj
 8 0 obj
-<< /Length 8107 >>
-stream
-0.145 0.259 0.404 rg
-BT /F2 20.00 Tf 1 0 0 1 232.2 764.0 Tm (VIT\323RIA ARA\332JO) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.60 Tf 1 0 0 1 118.6 738.0 Tm (Product Manager | Senior Product Owner | Product Strategy, AI & Automation, Customer Journey) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.70 Tf 1 0 0 1 207.3 723.0 Tm (Brasil | \(85\) 99689-2438 | vitoriarwjo@gmail.com) Tj ET
-0.145 0.259 0.404 rg
-BT /F1 8.40 Tf 1 0 0 1 159.6 701.0 Tm (linkedin.com/in/vitoriaaraujo-produto | vitoriarjo.github.io/Vitoria-Portfolio) Tj ET
-0.145 0.259 0.404 rg
-BT /F2 10.00 Tf 1 0 0 1 42.0 673.0 Tm (RESUMO PROFISSIONAL) Tj ET
-0.145 0.259 0.404 RG 0.75 w 42 668.0 m 570 668.0 l S
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 656.0 Tm (Product Manager e Senior Product Owner com 4+ anos em produtos digitais B2B e B2C, em Telecom, SaaS B2B,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 644.2 Tm (ERP corporativo e produtos sob medida. Atuo do discovery ao roadmap, delivery e acompanhamento de m\351tricas,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 632.4 Tm (conectando estrat\351gia, dados, opera\347\343o e tecnologia.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 620.6 Tm (Na Brisanet, lidero uma squad de seis desenvolvedores em governan\347a, automa\347\343o e IA. Desde nov/2026, s\343o) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 608.8 Tm (71 horas/m\352s de esfor\347o manual economizado, 5 automa\347\365es em produ\347\343o ou piloto e 8 entregas. Antes, liderei) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 597.0 Tm (a jornada de aquisi\347\343o de Fibra e FWA em 24 canais B2C, com redu\347\343o de 17 para 3 telas na formaliza\347\343o,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 585.2 Tm (mais de 26 mil autoagendamentos e proposta de MVP do Novo BrisaCliente. Tenho repert\363rio t\351cnico em APIs,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 573.4 Tm (integra\347\365es, CI/CD e feature flags; uso IA e automa\347\343o no dia a dia.) Tj ET
-0.145 0.259 0.404 rg
-BT /F2 10.00 Tf 1 0 0 1 42.0 549.6 Tm (EXPERI\312NCIA PROFISSIONAL) Tj ET
-0.145 0.259 0.404 RG 0.75 w 42 544.6 m 570 544.6 l S
-0.16 0.16 0.18 rg
-BT /F2 9.00 Tf 1 0 0 1 42.0 532.6 Tm (Product Manager | Governance, Automation & AI) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.20 Tf 1 0 0 1 505.5 532.6 Tm (Nov 2026 \226 Atual) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.30 Tf 1 0 0 1 42.0 519.6 Tm (Brisanet Telecomunica\347\365es | Nordeste, Brasil \(H\355brida\)) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 507.6 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 507.6 Tm (Lidero uma squad de 6 desenvolvedores em automa\347\365es com RPA, OCR e IA, conectando neg\363cio e tecnologia.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 495.8 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 495.8 Tm (Priorizo backlog, depend\352ncias e requisitos, orientando a capacidade tecnol\363gica ao valor de neg\363cio e) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 484.0 Tm (acompanhando a evolu\347\343o das solu\347\365es junto \340s \341reas solicitantes.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 472.2 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 472.2 Tm (Resultados: 71 horas/m\352s economizadas, 5 automa\347\365es em produ\347\343o ou piloto e 8 entregas.) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 9.00 Tf 1 0 0 1 42.0 460.4 Tm (Product Owner Sr. | Customer Journey & Growth) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.20 Tf 1 0 0 1 491.2 460.4 Tm (Jul 2025 \226 Nov 2026) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.30 Tf 1 0 0 1 42.0 447.4 Tm (Brisanet Telecomunica\347\365es | Nordeste, Brasil \(H\355brida\)) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 435.4 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 435.4 Tm (Liderei a estrat\351gia e o roadmap da jornada de aquisi\347\343o de Fibra e FWA, do or\347amento \340 instala\347\343o, em 24 canais) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 423.6 Tm (B2C, direcionando app do cliente, app de vendas, CRM e app de agendamento e instala\347\343o.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 411.8 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 411.8 Tm (Diante de um fluxo de formaliza\347\343o contratual de 17 telas que gerava fric\347\343o na etapa final da venda, reestruturei a) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 400.0 Tm (jornada com assinatura eletr\364nica e valida\347\343o de identidade e reduzi o fluxo obrigat\363rio para 3 telas \(-82%\).) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 388.2 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 388.2 Tm (Para reduzir a depend\352ncia do Backoffice no agendamento de instala\347\365es, lancei o autoagendamento pelo app com) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 376.4 Tm (rollout gradual pelas lojas \(30%, 60% e 100% dos clientes iOS e Android\), superando 26 mil agendamentos.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 364.6 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 364.6 Tm (Para acelerar a etapa de efetiva\347\343o, lancei o deeplink de contratos e uma r\351gua autom\341tica de comunica\347\343o, com) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 352.8 Tm (aumento m\351dio de 0,81 p.p. e 0,31 p.p. na taxa de efetiva\347\343o.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 341.0 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 341.0 Tm (Diante da perda de vendas quando a tecnologia contratada n\343o podia ser instalada, estruturei a Troca de Tecnologia) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 329.2 Tm (entre Fibra e FWA, com verifica\347\343o de disponibilidade no or\347amento \(em produ\347\343o desde set/2026\) e potencial) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 317.4 Tm (estimado de recuperar cerca de 300 vendas por m\352s.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 305.6 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 305.6 Tm (Com a base de clientes dividida entre apps separados de Fibra e M\363vel, conduzi benchmark com as principais) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 293.8 Tm (operadoras do pa\355s e estruturei a proposta de MVP do Novo BrisaCliente, com m\351trica de sucesso focada em) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 282.0 Tm (resolu\347\343o no app sem contato humano.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 270.2 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 270.2 Tm (Defini indicadores \(convers\343o, lead time, churn inicial e retrabalho\), mapeei processos TO BE e atuei em f\363runs entre) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 258.4 Tm (\341reas \(Sala de Performance, GT de Biometria\), transformando perdas de convers\343o em requisitos e planos de a\347\343o.) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 9.00 Tf 1 0 0 1 42.0 246.6 Tm (Product Owner | SaaS | Voice Cloud / Contact Center) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.20 Tf 1 0 0 1 491.2 246.6 Tm (Out 2024 \226 Jul 2025) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.30 Tf 1 0 0 1 42.0 233.6 Tm (Fortics Tecnologia | Fortaleza, CE \(H\355brida\)) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 221.6 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 221.6 Tm (Para modernizar uma arquitetura legada de telefonia, conduzi a concep\347\343o e o lan\347amento de uma plataforma SaaS) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 209.8 Tm (B2B cloud-native de Voice Cloud para Contact Center, do discovery ao Go-to-Market, disponibilizada para uma base de) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 198.0 Tm (~3.000 clientes.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 186.2 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 186.2 Tm (Conduzi o lan\347amento do produto e atuei no suporte aos primeiros clientes, levando os aprendizados da opera\347\343o) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 174.4 Tm (para o backlog e a evolu\347\343o da plataforma.) Tj ET
-0.36 0.36 0.38 rg
-BT /F1 7.20 Tf 1 0 0 1 563.0 25.0 Tm (1) Tj ET
-endstream
+<<
+/Author (Vit\363ria Ara\372jo) /CreationDate (D:20261222115640+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261222115640+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Vit\363ria Ara\372jo | Product Management) /Trapped /False
+>>
 endobj
 9 0 obj
-<< /Length 6770 >>
+<<
+/Count 2 /Kids [ 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3405
+>>
 stream
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 764.0 Tm (Defini o MVP com os m\363dulos essenciais \(roteamento de chamadas, monitoramento de filas e agentes em tempo real,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 752.2 Tm (relat\363rios, pausas e tabula\347\343o\), priorizados por impacto e feedback de clientes, viabilizando a comercializa\347\343o no) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 740.4 Tm (cronograma planejado.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 728.6 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 728.6 Tm (Conduzi discovery com stakeholders e usu\341rios na transi\347\343o para cloud-native e usei feature flags para liberar) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 716.8 Tm (funcionalidades de forma controlada, acompanhando deploys com Engenharia.) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 9.00 Tf 1 0 0 1 42.0 705.0 Tm (Product Owner | Digital Products B2B) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.20 Tf 1 0 0 1 489.1 705.0 Tm (Set 2023 \226 Out 2024) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.30 Tf 1 0 0 1 42.0 692.0 Tm (Grupo Portfolio | Fortaleza, CE \(H\355brida\)) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 680.0 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 680.0 Tm (Gerenciei um portf\363lio de 7 produtos digitais B2B para clientes p\372blicos e privados \(sites, sistemas internos, hubs de) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 668.2 Tm (integra\347\343o e automa\347\365es RPA\), conduzindo discovery, levantamento de requisitos e roadmap com cada cliente.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 656.4 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 656.4 Tm (Para um fornecedor de revenda de itens de telecom, entreguei 5 novos m\363dulos de sistema e contribu\355 para a) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 644.6 Tm (renova\347\343o de contrato com 2 clientes.) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 632.8 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 632.8 Tm (Participei da migra\347\343o de infraestrutura do file server, liberando ~30 horas mensais da equipe de TI, e promovi) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 621.0 Tm (melhorias que reduziram o retrabalho p\363s-implanta\347\343o.) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 9.00 Tf 1 0 0 1 42.0 609.2 Tm (Agile Product Delivery | ERP | Internal Products) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.20 Tf 1 0 0 1 489.1 609.2 Tm (Jan 2023 \226 Set 2023) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.30 Tf 1 0 0 1 42.0 596.2 Tm (Selbetti Tecnologia | Joinville, SC \(Remota\)) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 584.2 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 584.2 Tm (Em um ERP corporativo legado com 5 squads e mais de 15 profissionais, apoiei 2 Product Owners no backlog e, para) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 572.4 Tm (aumentar a previsibilidade das entregas, facilitei Scrum, Kanban e Lean e monitorei Lead Time e Cycle Time em esteira) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 560.6 Tm (com CI/CD.) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 9.00 Tf 1 0 0 1 42.0 548.8 Tm (Product Delivery | Scrum Master) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.20 Tf 1 0 0 1 489.1 548.8 Tm (Jun 2022 \226 Jan 2023) Tj ET
-0.36 0.36 0.38 rg
-BT /F3 8.30 Tf 1 0 0 1 42.0 535.8 Tm (Dell Lead | Fortaleza, CE \(H\355brida\)) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 523.8 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 523.8 Tm (Em um programa de acessibilidade corporativa, apoiei o Product Owner e a Engenharia em dois produtos: o app Talk,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 512.0 Tm (software que tornava acess\355veis informa\347\365es de RH, e o Steve, uma cadeira de rodas \(hardware\).) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.00 Tf 1 0 0 1 43.0 500.2 Tm (\225) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 500.2 Tm (Estruturei a documenta\347\343o do projeto \(TAP, RFP, cronograma e matriz de comunica\347\343o\), com gest\343o de riscos e) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 56.0 488.4 Tm (governan\347a.) Tj ET
-0.145 0.259 0.404 rg
-BT /F2 10.00 Tf 1 0 0 1 42.0 464.6 Tm (COMPET\312NCIAS) Tj ET
-0.145 0.259 0.404 RG 0.75 w 42 459.6 m 570 459.6 l S
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 447.6 Tm (Product Strategy, Roadmap, Product Discovery, Customer Journey, Growth, Funil de Convers\343o, Product Analytics, KPIs,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 435.8 Tm (Product Operations, Governan\347a de Produtos e Dados, Automa\347\343o de Processos, IA Generativa, PRD, Crit\351rios de Aceite,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 424.0 Tm (User Stories, Stakeholder Management, Go-to-Market, OKRs) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.50 Tf 1 0 0 1 42.0 412.2 Tm (M\351todos: Opportunity Solution Tree, Jobs to be Done, North Star Metric, RICE, ICE, Scrum, Kanban, Lean) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.50 Tf 1 0 0 1 42.0 400.4 Tm (Repert\363rio t\351cnico: ambientes \(dev, homologa\347\343o, produ\347\343o\), deploys e releases, CI/CD, APIs, integra\347\365es, feature flags,) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 388.6 Tm (LGPD) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.50 Tf 1 0 0 1 42.0 376.8 Tm (Ferramentas: Power BI, Looker Studio, Elasticsearch, Hotjar, Maze, Figma, FigJam, Miro, Notion, Asana, n8n, Claude) Tj ET
-0.16 0.16 0.18 rg
-BT /F2 8.50 Tf 1 0 0 1 42.0 365.0 Tm (Idiomas: Ingl\352s intermedi\341rio) Tj ET
-0.145 0.259 0.404 rg
-BT /F2 10.00 Tf 1 0 0 1 42.0 341.2 Tm (FORMA\307\303O ACAD\312MICA) Tj ET
-0.145 0.259 0.404 RG 0.75 w 42 336.2 m 570 336.2 l S
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 324.2 Tm (P\363s-gradua\347\343o em IA para Neg\363cios) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 312.4 Tm (Tera | Em curso) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 300.6 Tm (MBA em Lideran\347a e Estrat\351gia de Produtos na Era da IA) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 288.8 Tm (Faculdade Sirius | Conclu\355do) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 277.0 Tm (Bacharelado em Administra\347\343o de Empresas) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 265.2 Tm (Universidade Federal do Cear\341 \(UFC\) | Conclu\355do) Tj ET
-0.145 0.259 0.404 rg
-BT /F2 10.00 Tf 1 0 0 1 42.0 241.4 Tm (CERTIFICA\307\325ES) Tj ET
-0.145 0.259 0.404 RG 0.75 w 42 236.4 m 570 236.4 l S
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 224.4 Tm (Certified Scrum Product Owner \(CSPO\) | Product Management \(PM3\) | Professional Scrum Master I \(PSM I\) | Kanban) Tj ET
-0.16 0.16 0.18 rg
-BT /F1 8.50 Tf 1 0 0 1 42.0 212.6 Tm (Management Professional \(KMP\)) Tj ET
-0.36 0.36 0.38 rg
-BT /F1 7.20 Tf 1 0 0 1 563.0 25.0 Tm (2) Tj ET
-endstream
+Gb!#]?$"c1'n+tHJX>a`X\A=bU=tsVMN^(7`u\GZqk+amKHrN&_18>ea^k8&HS.QUPc`cEZh-p=M%miQE'MZ3pVLDmrcmQ]aVd0IYd680o6duK0e[W8[Wp+N(-e40TD:+Aqq\:4KonHVRH$eWN)_6IK;n;q]quUYG&KV7*M6'GGUmDS+"nGR^^k<9B5D`Q>6]ZYmeRZ&4KuesG6\:&G/cuQf*VBCY[Hfm@N;]NNp3o@LNsrS3XK8:fSrpGPLSrV(ORekqp+Ut+dHZq0<W&(B"@g7Y1C6$l`VNk]4?D#Z_gb`YGE^<Cu/.d!DgI/N@r0$a$P+aHI<-@mOcoq]DFc=[-pb[J5,sW#^rk$,r5h74Gfip.lNrYj6<Nb6Ds9g.r1t-f3]TKhq'lTR?OTIQmcAnMAne'=^Ep2qmi:1-'Q:qOii7c3KqEbHTKckGu1Cb)6Hq&W?.;1QM%,cGGI:sBGXH_Pce(;PNoE?53+LtqTfd/o\"Iu9m(f&pWomUG&r$/k47s.o(p8jr@qMEXY'H`H%jP#`^f&[*02=HM1pFf]MK=V3G\"\YuJRi>[ihl,*Q6)&R]ik+YnUm7dQ0,4*L%aO+ro`%-](ZIrTf;iH2%1h/]P=a%j'8h6S(b::\8SFe`&r^TpHG8]eJO>4FH4j_-#&hWBp2jMcl:U-J^SK&t/unnK`i?4Et=d).%tU'd%4]RYO,U-,7sf9/KVSuQPD<%0Y2#2o^b!`H<>8YInnB:NCAnm09?`Wsf7[B+Trl4M3M.^WYZc<9hNi@3HV&o`1I.T("^[M>di_SjH_ls&t2`.\EN!)6hobF-7#E`T.+RIC"4&R3(s7l1+aeSo$=ioJ$f)f/lPOW/]](ad7R,`lIq0,gE:KPI3$q$k=bZ04I6E?t5i^Xke0XH]-Q8Y;@n<4#d!$?9+rU2''AjIeP&dtuJ.ZNg[2VOVbeT,UqT]j+Zc,O[LF=E"0r,JaC=$$%!!3qqe^PK6r"<P^3BKU"ed(*Kb8?Eo*G:NE&C,eF;:%K7c9g'l9;M'M/D=cVK,`Wm+kWQi6$Aot#Pg*h@AnV6W0K0l`1pmbt0cNsi<;f%QE!i^eL)$a=pAeHOAA>7-ZZ^]-h;`L3KD$iqWYh$L\6!:l`S%j^Q/&CO@j#c;el>Nc''N0ISk##_)"AbP-qL"IV5@.3]E8%2]`P6=DDD.?-kC8jdK&<R[5+Au=M4\Vu^tS>4nt!I2Yos^S*WmQHEqr[dfJ-WJlGV$/*0D2VUO+^,.u]"5/U`#>'(G6)/IUoRe+'bH)(Fop#4;Jt.t8!PYE'pc&[r[?=[W.R$S>0RJJaC729OG>eWJds;N7=3K`FT0ZpH@Xa^hoS#Ar+3rVf>j(a#db:Cre!kk8UH@b:3U;\BA(G"&VHCWbR'rpNbZKB<K<;-P.I2pZs=)aKLNh\<]caX:ae7&'mj;'d\)aU-_/0F2!S.^'0$N!21+]As9M,4-pH(0MlRLq.>I#)\.Bodr&&(9tid*?VRb$2Co84#kWhDT-koTcr9G"h14%:CI&Y9L';k3Y(DnM;K)2iOubUqGpQi<YH#@/,O0A0c5le&<4T4gK(7?6@YmR^sV2f%nQV!X"X-X3&D,CT$nM9?'>j=7i%(GC`X:P_f4$Fp4!4d@1]h5%3MX_Xl!@>8Vu0i,7n.mD?i3!q[)>>\<[Tm[NVB`B!MCUbBh\-J7oFnRicakQ0<!5[/eho(66P#j@_$+*8-qfgCecWrcNQV/B][>-m]WN.ki4qH/=HZQJL,q,sa!Ee`>YRbqI(V:H:KO<JglnE\,PG"TNNf(`4.JK'8u9m;Yr^^..3m.p:4\gfecP3^jY2&<TD+%BGf\)Pt$D,]:Du$3K-BaHMH!&NC7LGMtX55"a(K`$4K)g=Al)\smUN!H7A"OND:PlNe!sSE7k,m/O_G25'i!3.@ii[,:_7Pd#IKl5'q4"f9-t#_uTcA0RtQkf8/K./7Y[OqAufRm$&N==H"pB>63[qf-0oiteu.athMs%,FiSEEX:4AEpuj-uaYWTq23$NqHY)TaZ,O?SQhSL\4f4C*h?jWtDBN)O(dkFPUK2P8r#oj7&ntomU]:AY(%D2((?;`2"5WM-=fon@S:!.RZk'9mWncIFCLr7G"CT1u&]Wiat&ZP^0QA)9n1oq`F@Qm,F!6/MgI$V$T_;'RQp'8r(goKD,<FURM4'<959O)1!ssa`c\SX>rUOgT#$^'O\GIeb^Dco,7X<@0*N11`!%*db;nk4RSt!>A.Rg\_-:*X=!qR734fn%iGGb27e+El3@k,PKKn)KtNb?L$%ALPrO%]Lr%'SBX'Ij_<!29rhs!3Y!$LQs-QDb`t;`ORIepa%!#bf7'f9pCXN45WHD:!T$%cH+iDWc?49GL>L0:EU(+45B@u0U.^tT'j0nP%S4BV,W'h9Bp8HmaQ-ZSR9UBY>lTKX$agqE#Q>8HX_Fs";r6Lu>/T-pnGY6d.<Oe2*9.+C7aFrG,.^UA2+7#D)G*@`^!bXbBOZeF&5<lU0UIB=P4r:Z9<lbA8HXJ_c!3(l"iQ\")01AG*>JCs3M\>fL_Obr9Z_Ue7i'PtZ.)Ai:9I'.Ictq]M8QfmI)\DJ0B,a8s*'K100B#L_P):iog%be+q7=C'Cpc$/Xskh>\&7JF`Eeta%54"pG5tp+OrL)(a#<P4[gQA#Qft%R7[ul%)F\50TF`EVYM)U]ZNM_]+8QP_A`d$QHB_biDgu-ri.p>_o@WJGf\F`"B-.lY`&U@jb0JY0!YGsf.96#eF+CqXf:[N,ps@:e\uEK<Er\GgHH.s:KBlLMq?XcKO_<YmWp0H@`VP&@pKe3apKJT:Qn(#n"kl1XkT8=]Z<EV:.MM-Vhac]O<iF/g&*8Oe,bjY_d4(fS]ipt1$Ahle\I!3g4Mtpo:0XMYpWl^3&<<Xl?0[lIeIPR,_]?b]kfMrS>BO,MdjnBG]"mZPO`+b:ZNY'mf#0j3nYT?Jrre>ip<])Z!C>P"a"IV]qlT$uHp!5he_RM!5T,7aXV^O7$d*F>>Y*[deHl2a"r4Da9+=4!k+ia>iksO<@C;MV/Y!c@mmcgmq9rbq0><3`<qJ`MTPieuqC9C-Ltf_H3Ru3Xaf*-WPp+M;8somQhWK!diLmnA/Ba.r2;Q/o^KSb'>Yn6%?/+=\/b5'B=Eug_/LousFs3d2qfeeR#Z^Gm1.'Lg^?LXCW7I:.ElGs.&TaA,J-0BN>=D/%mShpRgIc@i^V*sIYrD36K5k$KE:a<>oHdZUC(9d'(b<N,j;p(pI/g%#b^Sjf&,%\MYm.N48Sh@\g1(<r<F^gur+GkM@RRp"ZH9rcCo:?b+:"7op9@<J;_'c-2O6WpRoNCS6*b?&X53^'2W2`$fa"unW@0Rqe_XS<'M+,kf1.J?-^Gsqc8^1eAVnF"$^$Rslg;iDqCbGVc+3~>endstream
+endobj
+11 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2439
+>>
+stream
+GauHL>BAN>&q8_Fd?!uM_P/!jqh?gb3$tMQ]]j!h#!B/d+X;i.;d8FoT<CcE[dhpL2TdJ86&_W(ldu+.37Pj<@mB"4k]TD0:E4C[>&D@N]0<><BtX;eY.JdcQ[@Pm=me?LhB;IToH!Y<)jed7hf,%/I?t/P6`Z0Kk!g^u>gh*Q>T3I&maP:&,,JnbTNh0aRT?%poq+%F@Fsdcdgc6t'-,kNSYPPJ/BR:i*_!6dVl.]:o)C2aK/BctG1/ZHo,9'un%U[-%BZRU;scEd[4+$q<>pTeE%Ou`9lt&*VWd;nj9<BRW'j&*IoX=YYZ@FsA(Gr_E;EUaj9u62m+Mo;ppiVrER6pfHnUK'@jMji)=?(jaQn1h@NoMO3t>c"$VG5?Q&R0YKFnor9'2s$BGYprGFb`NO%I!Xp*.=aFB'aEmSKU7;J)XGKuZojZ1M;'Z))9gU7T[a_'YJS2'VVh!WG4kXTXU(R[&=%V&/`3FPWWmk=P>@jU(9R7BH73]QP]gH]aX=K72;]7Xh<NXK_sJ/Wrfon7kFt8</_o[MSW9NQXTc'lcHT4m*q3kSnAZ)9YF;g=3g[@2(=+]pticV+`2:m1@JuEa'\i!m:0Wm`7@lOt,#U_'[TL')YoO[B:>\Fh3BPbm8[P3e<F-H@H^rU_,3j3Y%:!9[ks&e.91M0+-'GCBUS8Z.d%M#Y:gF;OZX0DiBcHBr\IjK9="iPp-L^+H)B#C+YG'bl4ftUM"Fo5\+uQ+NAl#dQ>SJXJR"r>Fk#lC=ebZ?nKK2$Mb#9I&T*E(ii)VUiDAbXT`T`)<lLe4-f22#2dhXn&"c3?*!E!9oU!-fiNssFXL,,cpq@`0BW&"g/<(Ea4fri-VYXMIb)IJ4g!6ef([rhfM\S^=dFqG1<t$B[n=Hi#HdR18lOE:jTpQe+Z!E4g;j&-YL0"k^`9g)B3`bBJ?_#rAYN.NNFKUj5I.[>T]/Tj'!C5^Kn1Ksi6:)WU/3nk>)1$kF$"L.K%^neGdJ7V$[bG5'A'U7c00jU@29S:*aqT)27Z6;=fW7L!nnuO:gJ_X1u3s)2bGL1N(o$&r'BCZA<WfZBtlEoUM1T.J;&YW.[*sT]uEVAqF="'+B#U`95r?uW\]!M2#ViEf-ZB-cp*c9n*t1!5r/PJ9\Z4'$%Ag(B\aT6#7.dGg0ihq_I-YQ8+?OI4+lJR=7s&Oehp]`4uB^l1(Fo>i[ih[-l,<Tl:Y57[A.`UQ2.aOKAhJY1m!.DXaf74Z.mYuUbA9^mI4mA$G@n'$6sD'"5%Y!(UYD+RCuSDHbls>fI)V^]]ZGuBj$%-Fl3SBCm(K*Bp`M27ouoEiSC9p(>2@=om]sr5&EH#L^@P1ga'%\g)5Ih*2Lmn1bH:B%Hea89^iW5SMpkk72dHB>>=@f.Tc0)rL1B3ZpjpS1*XUM*YktdP?bjObZc,!Efm[@if/QPoW4"8"@),+K[b-s0Q\JSB)uoo]ltU*USldm]S\hlrA^5UQgNH,.=UJ<;@Wt91/!p;$p9GoVWjTVd:jF9<<Zt^5j^j=QkZcFDtMZP\O.$`,\=`OFH0uA)i)l`6h%!T0N`Fs&+aM_,5g)^@s'obK:V(,Tl\;e5E?Lo3'YWlP4!QUmEk?=,&G[4%l%ttmW;"o17*dU1LJqR&Omqo!lq6cg)7mCc*q8jqE8WD-a7j6#Gdb8k[c2LjKhSp/C$X9[Z\JFB"feg]9t?+'#1#%/Dd2%s'?R-Cqr/C]1\]66%.JW0`aUJ^=#oW't]u:7\Y]%BT2TaoGV&e3>Og<a_+WrH@tI_(o]D6NT"7D\6pm/93U'"+2t0JmQr*X8ffYt4L.hC;,6a*,dMQ6N"K>AEo4^+PVFgTAO`S8-5VppOh4T-g=$&G`hMB6=djuUi`)h6,7#pt?u&YZ3M]A![V^Wt-)u^nj8JnY>ou+FK<pCk`ZBsB,f*`875!G+EdZC5`TCp#./7PIJp@Cg;OA:Iik6s/$OiddnI=_:;;4dsY6TWoc]lhI,Fh&=>_1,e:`eVBP`"c'j.W)$UfSWV:8):>-;=#JMF;EQF/_h[$K5H9[o_7r_4X*@jCp=f7U?Vid.<iB3#^XnR@d2D_cB\:XKmsJYNKV1@8`YgKk4NEm#fL^\`II5e?a=@n.2;<$5Je<lAX`F']1qEkG3?X+_,[WA@!=W_?V-)c'Q?O6s-DZOF,gdE_o6&=TY1.=!dSp+&#(-V3]%PPu1N^-_O&NWBCec>'>SZ=dc`C#$mHB:V1Sd0Zd:sfEi?gDOb.6/4@Ynml=+nIEHgH.r#,MOW9LJ\_[SqJ`2;<qe7gCY5c<]ruQ25+BKrJBY7GA-NI6X4#\"c9;l)\Xc\;!U,GUjc1H9AU-r(Xjo!5hI(402ij_(BH&%k.=eA'W(Lo!jq5NJ7VY7R3?aa_W&DLUWUtLGcdFF$*r2gQP:f#SchuBAV2s>VL#$.UJ[O_=M5D0F-)#~>endstream
 endobj
 xref
-0 10
+0 12
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000121 00000 n 
-0000000218 00000 n 
-0000000320 00000 n 
-0000000425 00000 n 
-0000000571 00000 n 
-0000000717 00000 n 
-0000008875 00000 n 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000446 00000 n 
+0000000640 00000 n 
+0000000834 00000 n 
+0000000902 00000 n 
+0000001207 00000 n 
+0000001272 00000 n 
+0000004769 00000 n 
 trailer
-<< /Size 10 /Root 1 0 R >>
+<<
+/ID 
+[<a3703a02a590e21650266450c0b20745><a3703a02a590e21650266450c0b20745>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
+>>
 startxref
-15696
+7300
 %%EOF

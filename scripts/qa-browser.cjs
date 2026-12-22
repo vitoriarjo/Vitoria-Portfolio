@@ -134,6 +134,9 @@ async function inspectCase(page,slug,route,width){
     await run('home '+width,async()=>{
       await page.goto(url('index.html'),{waitUntil:'domcontentloaded'});
       await page.locator('#page-home.active h1').waitFor({state:'visible'});
+      assert.ok(await page.locator('.hero-microstats').isVisible(),'Career availability visible');
+      assert.match(await page.locator('.hero-microstats').innerText(),/oportunidades remotas/);
+      assert.ok(await page.locator('.hero-actions [data-track="contact-section-jump"]').isVisible(),'Hiring CTA visible');
       const portrait=page.locator('.portrait-v3 img');
       assert.equal(await portrait.count(),1);
       await portrait.evaluate(img=>img.decode());
