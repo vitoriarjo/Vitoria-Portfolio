@@ -23,3 +23,7 @@ Site estático em HTML, CSS e JavaScript, publicado via GitHub Pages. Alteraçõ
 ## Templates editoriais
 
 Os títulos e a navegação dos seis capítulos dos nove cases principais são definidos em `scripts/case-templates.cjs`. Após alterar os rótulos, execute `node scripts/case-templates.cjs --write` e revise o diff; `node scripts/case-templates.cjs` verifica consistência sem escrever arquivos. O conteúdo de cada case, seus IDs históricos, URLs, metadados e protótipos permanecem no HTML estático. Não há build obrigatório para publicar no GitHub Pages. Execute `node --test scripts/case-templates.test.cjs` e `node scripts/qa-static.cjs` antes do PR.
+
+## Validação com recrutadores
+
+A [Sprint 24](docs/recruiter-validation-sprint24.md) estabelece roteiro de pesquisa, rubricas e critérios de decisão. O [template vazio](docs/recruiter-validation.template.json) e o relatório local são usados somente fora do repositório para registros reais. Não publique dados individuais, feedback bruto ou informações de processos seletivos em GitHub Pages ou CI.

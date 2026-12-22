@@ -2,3 +2,5 @@
 /qa-results/
 /private-discovery/
 *.discovery-private.json
+/private-recruiter/
+*.recruiter-private.json

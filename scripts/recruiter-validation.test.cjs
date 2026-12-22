@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {report}=require('./recruiter-validation.cjs');
+const start='2026-12-22',end='2027-01-05';
+const blank=()=>({schema_version:1,sessions:[]});
+const s=(id,extra={})=>({participant_id:id,date:start,role:'recruiter',method:'moderated',device:'mobile',consent:true,tasks:[],frictions:[],...extra});
+const t=(task,outcome,seconds=null)=>({task,outcome,seconds});
+test('empty tracker is unknown, not a successful usability baseline',()=>{const r=report(blank(),start,end);assert.equal(r.status,'not_recorded');assert.equal(r.task_results.positioning.independent_pct,null);assert.equal(r.target_reached,false);});
+test('task denominator excludes unattempted, async and end boundary',()=>{const d=blank();d.sessions=[s('P001',{tasks:[t('cv','independent',20)]}),s('P002',{tasks:[t('cv','assisted',30)]}),s('P003',{tasks:[t('cv','not_attempted')]}),s('P004',{method:'async'}),s('P005',{date:end,tasks:[t('cv','failed')]})];const r=report(d,start,end);assert.equal(r.participants_recorded,4);assert.equal(r.task_results.cv.attempted,2);assert.equal(r.task_results.cv.independent_pct,50);assert.equal(r.task_results.cv.independent_median_seconds,20);});
+test('timed median only uses independent observed tasks',()=>{const d=blank();d.sessions=[s('P001',{tasks:[t('contact','independent',10)]}),s('P002',{tasks:[t('contact','independent',30)]}),s('P003',{tasks:[t('contact','failed',60)]})];assert.equal(report(d,start,end).task_results.contact.independent_median_seconds,20);});
+test('repeat friction and single accessibility blocker flag review',()=>{const d=blank();d.sessions=[s('P001',{frictions:['unclear_role','accessibility_blocker']}),s('P002',{frictions:['unclear_role','case_discovery']})];assert.deepEqual(report(d,start,end).review_candidates.map(x=>x.code),['unclear_role','accessibility_blocker']);});
+test('target checks role mix, not volume alone',()=>{const d=blank();d.sessions=Array.from({length:5},(_,i)=>s('P00'+(i+1)));assert.equal(report(d,start,end).target_reached,false);d.sessions[3].role=d.sessions[4].role='product_leader';assert.equal(report(d,start,end).target_reached,true);});
+test('reject nonconsent, duplicates, raw fields, async task and invalid duration',()=>{for(const sessions of [[s('P001',{consent:false})],[s('P001'),s('P001')],[s('P001',{name:'Synthetic'})],[s('P001',{method:'async',tasks:[t('cv','independent',1)]})],[s('P001',{tasks:[t('cv','not_attempted',1)]})],[s('P001',{frictions:['unclear_role','unclear_role']})],[s('P001',{tasks:[t('cv','failed'),t('cv','assisted')]})],[s('P001',{date:'2026-02-30'})]])assert.throws(()=>report({schema_version:1,sessions},start,end));});
+test('report does not disclose participant IDs or individual entries',()=>{const d=blank();d.sessions=[s('P123',{frictions:['unclear_role']})];assert.ok(!JSON.stringify(report(d,start,end)).includes('P123'));});
