@@ -112,6 +112,13 @@ for(const slug of migrated){
 check(!/<main\b[^>]*id="page-case-/.test(docs.get('index.html')),'Embedded case remains on Home');
 check(docs.get('index.html').length <= 120000,'Home HTML character budget exceeded');
 check((docs.get('index.html').match(/<a\b[^>]*data-case-focus=/g)||[]).length===9,'Home card count changed');
+// Sprint 25: preserve honest positioning and identical CV downloads.
+const home=docs.get('index.html');
+check(home.includes('Aberta a oportunidades remotas de PM Pleno e PO Sênior'),'Remote opportunity positioning');
+check(home.includes('MVP disponibilizado para uma base de ~3.000 clientes')&&home.includes('Contexto de escala · não mede adoção')&&!home.includes('~3.000 clientes atendidos pela plataforma'),'Voice Cloud: base is not adoption');
+const cv=fs.readFileSync('CV_Vitoria_Araujo_PM_Pleno_PO_Senior_2026.pdf');
+const cvAlias=fs.readFileSync('cv-vitoria-araujo.pdf');
+check(cv.subarray(0,5).toString()==='%PDF-'&&cv.equals(cvAlias),'CV PDF and legacy alias must be valid and identical');
 const css=read('case-actions.css');
 const tokens=[...css.matchAll(/(--portfolio-editorial-[a-z-]+)\s*:/g)].map(x=>x[1]);
 check(tokens.length===11&&new Set(tokens).size===11,'Expected 11 unique editorial tokens');
