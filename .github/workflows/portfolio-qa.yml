@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - name: Static integrity and syntax
         run: node scripts/qa-static.cjs
+      - name: Production metadata and payload budgets
+        run: node scripts/qa-production.cjs
       - name: Shared case template tests
         run: node --test scripts/case-templates.test.cjs
       - name: Discovery aggregate report tests
