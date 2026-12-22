@@ -22,6 +22,8 @@ jobs:
         run: node --test scripts/case-templates.test.cjs
       - name: Discovery aggregate report tests
         run: node --test scripts/discovery-report.test.cjs
+      - name: Recruiter validation aggregate tests
+        run: node --test scripts/recruiter-validation.test.cjs
       - name: Install isolated QA dependencies
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1 axe-core@4.10.3
