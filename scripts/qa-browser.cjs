@@ -67,6 +67,26 @@ async function checkMetricReflow(main,slug){
     assert.equal(await metrics.filter({hasText:'71h/mês'}).count(),1,'Hours metric remains visible');
   }
 }
+async function checkEditorialSpacing(main,slug){
+  const sections=main.locator('.csd-reading-body .csd-chapter > section:is(.white,.soft)');
+  const insets=await sections.evaluateAll(els=>els.map(el=>{
+    const s=getComputedStyle(el);
+    return [parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];
+  }));
+  assert.ok(insets.every(([left,right])=>left>=12&&right>=12),slug+' editorial panels need internal gutters');
+  const headings=await main.locator('.csd-chapter-heading').evaluateAll(els=>els.map(el=>parseFloat(getComputedStyle(el).marginBottom)));
+  assert.ok(headings.every(gap=>gap>=14),slug+' chapter headings need breathing room');
+  if(slug==='governanca-backlog'){
+    const cards=main.locator('#reading-governanca-backlog-2 + .steps > article');
+    assert.equal(await cards.count(),4,'Outis role cards');
+    const padding=await cards.evaluateAll(els=>els.map(el=>{
+      const s=getComputedStyle(el);return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].map(parseFloat);
+    }));
+    assert.ok(padding.every(values=>values.every(value=>value>=16)),'Outis cards need symmetric internal padding');
+    const gap=await cards.first().evaluate(el=>parseFloat(getComputedStyle(el.parentElement).gap));
+    assert.ok(gap>=12,'Outis cards need an inter-card gap');
+  }
+}
 async function inspectCase(page,slug,route,width){
   await page.goto(url(route),{waitUntil:'domcontentloaded'});
   const main=active(page,route);
@@ -90,6 +110,7 @@ async function inspectCase(page,slug,route,width){
     assert.equal(await editorial.count(),1,slug+' editorial summary');
     assert.deepEqual(await editorial.locator('dt').allTextContents(),['Evidência','Problema','Minha contribuição','Decisão']);
     await checkMetricReflow(main,slug);
+    await checkEditorialSpacing(main,slug);
     const evidence=main.locator('.csd-chapters a[href="#csd-chapter-5"]');
     const hash=await evidence.getAttribute('href');
     await evidence.click();
