@@ -47,6 +47,26 @@ async function setup(browser,width){
   return {context,page};
 }
 function active(page){return page.locator('main.single-page-view.active, #case-main');}
+async function checkMetricReflow(main,slug){
+  const metrics=main.locator('.csd-metric strong');
+  const failures=await metrics.evaluateAll(els=>els.flatMap(el=>{
+    const node=el.firstChild;
+    if(!node||node.nodeType!==Node.TEXT_NODE)return ['Missing metric text'];
+    const bounds=el.getBoundingClientRect();
+    return [...node.textContent.matchAll(/\S+/g)].flatMap(match=>{
+      const range=document.createRange();
+      range.setStart(node,match.index);
+      range.setEnd(node,match.index+match[0].length);
+      const rects=[...range.getClientRects()];
+      return rects.length===1&&rects.every(rect=>rect.left>=bounds.left-1&&rect.right<=bounds.right+1)
+        ?[]:[{metric:el.textContent,token:match[0],width:bounds.width,lines:rects.length}];
+    });
+  }));
+  assert.deepEqual(failures,[],slug+' metric tokens must remain intact and inside their columns');
+  if(slug==='governanca-automacao'){
+    assert.equal(await metrics.filter({hasText:'71h/mês'}).count(),1,'Hours metric remains visible');
+  }
+}
 async function inspectCase(page,slug,route,width){
   await page.goto(url(route),{waitUntil:'domcontentloaded'});
   const main=active(page,route);
@@ -69,6 +89,7 @@ async function inspectCase(page,slug,route,width){
   if(['troca-tecnologia','governanca-automacao','autoagendamento','voice-cloud','governanca-backlog','novo-brisacliente','jornada-fibra','formalizacao','portfolio-product'].includes(slug)){
     assert.equal(await editorial.count(),1,slug+' editorial summary');
     assert.deepEqual(await editorial.locator('dt').allTextContents(),['Evidência','Problema','Minha contribuição','Decisão']);
+    await checkMetricReflow(main,slug);
     const evidence=main.locator('.csd-chapters a[href="#csd-chapter-5"]');
     const hash=await evidence.getAttribute('href');
     await evidence.click();
@@ -184,6 +205,20 @@ async function inspectCase(page,slug,route,width){
     });
     for(const [slug,route] of routes)await run(slug+' '+width,()=>inspectCase(page,slug,route,width));
    }finally{await context.close();}
+  }
+  // Check the metric layout at the overview's column transition and reported screenshot width.
+  for(const width of [430,567,850,851,1134]){
+    await run('metric reflow '+width,async()=>{
+      const {context,page}=await setup(browser,width);
+      try{
+        for(const [slug,route] of routes.filter(([s])=>['governanca-automacao','formalizacao','autoagendamento'].includes(s))){
+          await page.goto(url(route),{waitUntil:'load'});
+          const main=active(page,route);
+          await checkMetricReflow(main,slug);
+          await checkOverflow(page);
+        }
+      }finally{await context.close();}
+    });
   }
   // Critical reading/navigation must survive blocked scripts or disabled JavaScript.
   await run('production no-JavaScript reading and contact routes',async()=>{

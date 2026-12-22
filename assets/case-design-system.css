@@ -27,9 +27,9 @@
 .case-system .csd-facts{grid-template-columns:1fr;background:transparent;border:0;border-radius:0;gap:0;margin:18px 0 0}
 .case-system .csd-facts>div{display:grid;grid-template-columns:minmax(76px,.38fr) minmax(0,1fr);align-items:baseline;gap:10px;background:transparent;border-top:1px solid var(--csd-line);padding:10px 0}
 .case-system .csd-facts dd{margin:0}
-.case-system .csd-metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:12px}
+.case-system .csd-metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:12px;container-type:inline-size}
 .case-system .csd-metric{display:flex;flex-direction:column;gap:5px;min-width:0}
-.case-system .csd-metric strong{font:800 clamp(26px,3.2vw,40px)/1.1 var(--portfolio-editorial-font);color:var(--csd-ink);letter-spacing:-.04em}
+.case-system .csd-metric strong{font:800 1.5rem/1.1 var(--portfolio-editorial-font);font-size:clamp(1.5rem,5cqi,2.375rem);color:var(--csd-ink);letter-spacing:-.04em;overflow-wrap:normal;word-break:normal;hyphens:none}
 .case-system .csd-metric>span{font:600 12px/1.5 var(--portfolio-editorial-font);color:var(--csd-text)}
 .case-system .csd-evidence-note{display:block;font:400 12px/1.6 var(--portfolio-editorial-font);margin-top:12px;color:var(--csd-text)}
 .case-system .csd-hero .case-quick-links{margin-top:24px;padding-top:12px}
