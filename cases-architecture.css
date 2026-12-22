@@ -129,14 +129,7 @@
 #page-case-voice-cloud .v4-thinking,#page-case-automacao-capacidade .v4-thinking{padding:26px;border:1px solid var(--case-line);border-radius:18px;background:var(--case-soft)}
 #page-case-voice-cloud section[data-case-step="Problema"] .content-grid,
 #page-case-automacao-capacidade section[data-case-step="Problema"] .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:981px){
-#page-case-voice-cloud-meu-papel-2>.container.content-grid,
-#page-case-automacao-capacidade-meu-papel-2>.container.content-grid{display:flex!important;gap:24px;align-items:start}
-#page-case-voice-cloud-meu-papel-2>.container.content-grid:before,
-#page-case-automacao-capacidade-meu-papel-2>.container.content-grid:before{flex:0 0 120px}
-#page-case-voice-cloud-meu-papel-2>.container.content-grid>.content-card,
-#page-case-automacao-capacidade-meu-papel-2>.container.content-grid>.content-card{flex:1 1 0;min-width:0}
-}
+
 #page-case-voice-cloud .voice-demo-shell,#page-case-voice-cloud .voice-app-window,#page-case-voice-cloud .voice-monitor-grid,
 #page-case-voice-cloud .future-concept-grid,#page-case-automacao-capacidade .product-screen-showcase{max-width:100%;min-width:0}
 #page-case-voice-cloud .voice-monitor-grid,#page-case-voice-cloud .future-concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -150,7 +143,7 @@
 
 /* Formalização */
 #page-case-formalizacao .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#page-case-formalizacao-resultado-6 .content-card{max-width:780px;padding:26px;border:1px solid var(--case-line);border-radius:18px;background:#fff}
+
 
 /* microcases */
 #page-case-release-governance .content-grid,#page-case-portfolio-product .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
