@@ -42,6 +42,7 @@ async function setup(browser,width){
     Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__qaCopied=value;}}});
   });
   const page=await context.newPage();
+  page.on('response',res=>{if(res.status()>=400&&new URL(res.url()).origin===new URL(base).origin)runtimeErrors.push({url:res.url(),error:'First-party HTTP '+res.status()});});
   page.on('pageerror',err=>runtimeErrors.push({url:page.url(),error:String(err)}));
   return {context,page};
 }
@@ -181,6 +182,31 @@ async function inspectCase(page,slug,route,width){
     for(const [slug,route] of routes)await run(slug+' '+width,()=>inspectCase(page,slug,route,width));
    }finally{await context.close();}
   }
+  // Critical reading/navigation must survive blocked scripts or disabled JavaScript.
+  await run('production no-JavaScript reading and contact routes',async()=>{
+    const context=await browser.newContext({viewport:{width:375,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});
+    try{
+      await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+      const page=await context.newPage();
+      page.on('response',res=>{if(res.status()>=400&&new URL(res.url()).origin===new URL(base).origin)runtimeErrors.push({url:res.url(),error:'First-party HTTP '+res.status()});});
+      for(const [slug,route] of [['home','index.html'],...routes,['privacy','privacy.html']]){
+        const res=await page.goto(url(route),{waitUntil:'load'});
+        assert.ok(res?.ok(),slug+' document HTTP');
+        const main=slug==='home'?page.locator('#page-home'):slug==='privacy'?page.locator('main'):active(page);
+        await main.locator('h1').first().waitFor({state:'visible'});
+        await checkOverflow(page);
+        if(slug==='home'){
+          const links=main.locator('a[data-case-focus]');
+          assert.equal(await links.count(),9,'Case links remain available without scripts');
+          await links.first().waitFor({state:'visible'});
+          const href=await links.first().getAttribute('href');
+          assert.ok(href&&!href.startsWith('#'),'Direct case URL is available');
+        }else if(slug!=='privacy'){
+          await main.locator('a[data-track="baixar-cv"]').first().waitFor({state:'visible'});
+        }
+      }
+    }finally{await context.close();}
+  });
   const {context,page}=await setup(browser,1024);
   try{
    for(const [slug,route] of routes.filter(([s])=>["troca-tecnologia","autoagendamento","voice-cloud","jornada-fibra","formalizacao","automacao-capacidade","release-governance","portfolio-product"].includes(s))){
