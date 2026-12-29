@@ -68,12 +68,25 @@ async function checkMetricReflow(main,slug){
   }
 }
 async function checkEditorialSpacing(main,slug){
-  const sections=main.locator('.csd-reading-body .csd-chapter > section:is(.white,.soft)');
+  const sections=main.locator('.csd-reading-body .csd-chapter > section');
   const insets=await sections.evaluateAll(els=>els.map(el=>{
     const s=getComputedStyle(el);
     return [parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];
   }));
-  assert.ok(insets.every(([left,right])=>left>=12&&right>=12),slug+' editorial panels need internal gutters');
+  assert.ok(insets.length>=6&&insets.every(([left,right])=>left>=12&&right>=12),slug+' every chapter section needs internal gutters');
+  const storyInsets=await main.locator('.csd-reading-body .csd-chapter > section:is(.case-story-visual,.case-editorial-focus) > .container').evaluateAll(els=>els.map(el=>{
+    const style=getComputedStyle(el);
+    return [parseFloat(style.paddingLeft),parseFloat(style.paddingRight)];
+  }));
+  assert.ok(storyInsets.every(([left,right])=>left>=14&&right>=14),slug+' nested visual surfaces need internal gutters');
+  const comparisons=await main.locator('.csd-reading-body .cs-before-after').evaluateAll(els=>els.flatMap(el=>{
+    const bounds=el.getBoundingClientRect();
+    return [...el.querySelectorAll('.cs-before-after-col')].map(col=>{
+      const r=col.getBoundingClientRect();
+      return {left:r.left-bounds.left,right:bounds.right-r.right,overflow:col.scrollWidth-col.clientWidth};
+    });
+  }));
+  assert.ok(comparisons.every(c=>c.left>=-1&&c.right>=-1&&c.overflow<=2),slug+' comparison cards must fit their grid');
   const headings=await main.locator('.csd-chapter-heading').evaluateAll(els=>els.map(el=>parseFloat(getComputedStyle(el).marginBottom)));
   assert.ok(headings.every(gap=>gap>=14),slug+' chapter headings need breathing room');
   if(slug==='governanca-backlog'){
@@ -111,6 +124,15 @@ async function inspectCase(page,slug,route,width){
     assert.deepEqual(await editorial.locator('dt').allTextContents(),['Evidência','Problema','Minha contribuição','Decisão']);
     await checkMetricReflow(main,slug);
     await checkEditorialSpacing(main,slug);
+    if(width===375||width===1440){
+      const folder='qa-results/visual';
+      fs.mkdirSync(folder,{recursive:true});
+      const options={animations:'disabled',timeout:15000};
+      await main.locator('.csd-hero').screenshot({...options,path:folder+'/'+slug+'-'+width+'-hero.png'});
+      await main.locator('.csd-chapter[aria-labelledby="csd-chapter-2"]').screenshot({...options,path:folder+'/'+slug+'-'+width+'-role.png'});
+      const visual=main.locator('.csd-chapter > .case-story-visual');
+      if(await visual.count())await visual.first().screenshot({...options,path:folder+'/'+slug+'-'+width+'-story.png'});
+    }
     const evidence=main.locator('.csd-chapters a[href="#csd-chapter-5"]');
     const hash=await evidence.getAttribute('href');
     await evidence.click();
@@ -228,7 +250,7 @@ async function inspectCase(page,slug,route,width){
    }finally{await context.close();}
   }
   // Check the metric layout at the overview's column transition and reported screenshot width.
-  for(const width of [430,567,850,851,1134]){
+  for(const width of [430,567,850,851,1001,1134]){
     await run('metric reflow '+width,async()=>{
       const {context,page}=await setup(browser,width);
       try{
@@ -236,6 +258,7 @@ async function inspectCase(page,slug,route,width){
           await page.goto(url(route),{waitUntil:'load'});
           const main=active(page,route);
           await checkMetricReflow(main,slug);
+          await checkEditorialSpacing(main,slug);
           await checkOverflow(page);
         }
       }finally{await context.close();}
