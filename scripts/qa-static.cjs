@@ -116,6 +116,16 @@ check((docs.get('index.html').match(/<a\b[^>]*data-case-focus=/g)||[]).length===
 const home=docs.get('index.html');
 check(home.includes('Aberta a oportunidades remotas de PM Pleno e PO Sênior'),'Remote opportunity positioning');
 check(home.includes('MVP disponibilizado para uma base de ~3.000 clientes')&&home.includes('Contexto de escala · não mede adoção')&&!home.includes('~3.000 clientes atendidos pela plataforma'),'Voice Cloud: base is not adoption');
+// Sprint 27: content clarity without changing the case catalog or metric definitions.
+check(home.includes('<h1>Estratégia de produto, do MVP à escala.</h1>'),'PM positioning headline');
+check(home.includes('em uma operação com mais de 1,6 milhão de clientes de fibra'),'Fiber scale remains company context');
+check(home.includes('Busco oportunidades remotas de Product Manager Pleno e Product Owner Sênior.'),'Contact target matches hero');
+check(!home.includes('Aberta a oportunidades remotas de Product Manager e Senior Product Owner, com foco'),'Duplicate availability copy removed');
+const curationCopy='Decisões de produto, resultados e trade-offs em diferentes contextos de negócio.';
+check(home.includes(curationCopy)&&read('portfolio-evolucao.js').includes(curationCopy),'Case intro consistent before and after JS');
+for(const p of ['cases/governanca-automacao/index.html','case-novo-brisacliente.html']){
+ check(!docs.get(p).includes('<span class="eyebrow">Minha atuação</span>'),p+': duplicate role heading');
+}
 const cv=fs.readFileSync('CV_Vitoria_Araujo_PM_Pleno_PO_Senior_2026.pdf');
 const cvAlias=fs.readFileSync('cv-vitoria-araujo.pdf');
 check(cv.subarray(0,5).toString()==='%PDF-'&&cv.equals(cvAlias),'CV PDF and legacy alias must be valid and identical');
