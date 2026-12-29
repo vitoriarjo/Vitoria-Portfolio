@@ -16,3 +16,6 @@ The six comparison topics and their disclaimers are already present on the curre
 
 ## Release gate
 Desktop production baseline inspection completed. Mobile and updated visual screenshots/regressions are pending GitHub Actions validation and review. Do not claim fixes are deployed before merge and successful Pages build. Automated geometric checks do not constitute a complete manual visual inspection.
+
+## First QA iteration
+Run 52538676312 identified one browser regression: Formalização at 1024px, comparative after column extended the root by 22px. The fix gives comparison grids content-width-dependent tracks, shrinkable columns, adaptive padding and bounded result text. Added comparison bounds assertions and 1001px coverage at the sticky-index breakpoint. Second run pending.

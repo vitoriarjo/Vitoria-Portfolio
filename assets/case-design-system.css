@@ -75,3 +75,9 @@
 .case-system .csd-reading-body .csd-chapter>section>.wrap>p,.case-system .csd-reading-body .csd-chapter>section>.container>p{max-width:76ch}
 .case-system .csd-reading-body .csd-chapter>section :is(.grid,.cards,.steps,.cs-trio){min-width:0}
 @media(max-width:640px){.case-system .csd-role{grid-template-columns:1fr;gap:16px}.case-system .csd-context-lead{font-size:15px}.case-system .csd-reading-body .csd-chapter>section{padding-block:20px!important}}
+
+/* Comparative cards reflow by their own available space, not the viewport. */
+.case-system .csd-reading-body .cs-before-after{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));container-type:inline-size;min-width:0}
+.case-system .csd-reading-body .cs-before-after-col{min-width:0;box-sizing:border-box;padding:clamp(12px,2vw,20px)}
+.case-system .csd-reading-body .cs-before-after .cs-result{min-width:0;max-width:100%;padding:clamp(12px,2vw,20px);box-sizing:border-box}
+.case-system .csd-reading-body .cs-before-after .cs-result strong{font-size:clamp(1.5rem,4.5cqi,2.375rem);line-height:1.15;overflow-wrap:break-word}

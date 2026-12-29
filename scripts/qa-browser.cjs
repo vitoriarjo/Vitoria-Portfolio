@@ -79,6 +79,14 @@ async function checkEditorialSpacing(main,slug){
     return [parseFloat(style.paddingLeft),parseFloat(style.paddingRight)];
   }));
   assert.ok(storyInsets.every(([left,right])=>left>=14&&right>=14),slug+' nested visual surfaces need internal gutters');
+  const comparisons=await main.locator('.csd-reading-body .cs-before-after').evaluateAll(els=>els.flatMap(el=>{
+    const bounds=el.getBoundingClientRect();
+    return [...el.querySelectorAll('.cs-before-after-col')].map(col=>{
+      const r=col.getBoundingClientRect();
+      return {left:r.left-bounds.left,right:bounds.right-r.right,overflow:col.scrollWidth-col.clientWidth};
+    });
+  }));
+  assert.ok(comparisons.every(c=>c.left>=-1&&c.right>=-1&&c.overflow<=2),slug+' comparison cards must fit their grid');
   const headings=await main.locator('.csd-chapter-heading').evaluateAll(els=>els.map(el=>parseFloat(getComputedStyle(el).marginBottom)));
   assert.ok(headings.every(gap=>gap>=14),slug+' chapter headings need breathing room');
   if(slug==='governanca-backlog'){
@@ -242,7 +250,7 @@ async function inspectCase(page,slug,route,width){
    }finally{await context.close();}
   }
   // Check the metric layout at the overview's column transition and reported screenshot width.
-  for(const width of [430,567,850,851,1134]){
+  for(const width of [430,567,850,851,1001,1134]){
     await run('metric reflow '+width,async()=>{
       const {context,page}=await setup(browser,width);
       try{
@@ -250,6 +258,7 @@ async function inspectCase(page,slug,route,width){
           await page.goto(url(route),{waitUntil:'load'});
           const main=active(page,route);
           await checkMetricReflow(main,slug);
+          await checkEditorialSpacing(main,slug);
           await checkOverflow(page);
         }
       }finally{await context.close();}
