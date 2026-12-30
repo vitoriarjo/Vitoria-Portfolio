@@ -23,6 +23,14 @@ function report(data,start,end){
       for(const k of ['eligible_sessions','intent_sessions','exploration_sessions','missing_session_id_events'])assert.ok(count(w[k]),'Invalid '+k);
       assert.ok(w.intent_sessions<=w.eligible_sessions&&w.exploration_sessions<=w.eligible_sessions,'Invalid numerator');
       assert.ok(w.source_verified===true,'Validate project and receipt before reporting');
+      // Optional ordered funnel breakdown (Sprint 29); older verified weeks remain comparable.
+      const keys=['exploration_then_intent','direct_intent_sessions','cv_sessions','contact_sessions','unclassified_intent_sessions'];
+      if(keys.some(k=>Object.hasOwn(w,k))){
+        for(const k of keys)assert.ok(count(w[k])&&w[k]<=w.intent_sessions,'Invalid '+k);
+        assert.ok(w.exploration_then_intent<=w.exploration_sessions,'Invalid exploration conversion');
+        assert.ok(w.exploration_then_intent+w.direct_intent_sessions>=w.intent_sessions,'Intent paths must cover the North Star');
+        assert.ok(w.cv_sessions+w.contact_sessions+w.unclassified_intent_sessions>=w.intent_sessions,'Intent kinds must cover the North Star');
+      }
     }
   }
   const week=data.analytics_weeks.find(w=>w.start===start&&w.end===end);
@@ -32,6 +40,17 @@ function report(data,start,end){
     exploration_rate_pct:ratio(week.exploration_sessions,week.eligible_sessions),
     missing_session_id_events:week.missing_session_id_events
   }:{status:week?.status||'not_recorded',eligible_sessions:null,north_star:null,intent_rate_pct:null,exploration_rate_pct:null,missing_session_id_events:null};
+  metrics.funnel=week?.status==='validated'&&Object.hasOwn(week,'direct_intent_sessions')?{
+    direct_intent_sessions:week.direct_intent_sessions,
+    exploration_then_intent:week.exploration_then_intent,
+    both_paths_sessions:week.direct_intent_sessions+week.exploration_then_intent-week.intent_sessions,
+    exploration_to_intent_rate_pct:ratio(week.exploration_then_intent,week.exploration_sessions),
+    cv_sessions:week.cv_sessions,contact_sessions:week.contact_sessions,
+    unclassified_intent_sessions:week.unclassified_intent_sessions,
+    cv_rate_pct:ratio(week.cv_sessions,week.eligible_sessions),
+    contact_rate_pct:ratio(week.contact_sessions,week.eligible_sessions),
+    note:'Paths and intent kinds may overlap. Clicks are not confirmed contacts or downloads.'
+  }:null;
   const feedbackIds=new Set(),respondents=new Set(),signals={};
   for(const f of data.feedback){
     assert.ok(typeof f.id==='string'&&f.id&&!feedbackIds.has(f.id)&&date(f.date),'Invalid/duplicate feedback');feedbackIds.add(f.id);
