@@ -35,6 +35,24 @@ for(const file of pages){
     check(!!title&&!titles.has(title),file+': missing/duplicate title');titles.add(title);
     check(!!desc&&!descriptions.has(desc),file+': missing/duplicate description');descriptions.add(desc);
     check(one('og:url')===expected,file+': og:url');
+    check(one('og:title')===title&&one('twitter:title')===title,file+': social title consistency');
+    check(one('og:description')===desc&&one('twitter:description')===desc,file+': social description consistency');
+    check(one('og:site_name')==='Portfólio · Vitória Araújo',file+': site identity');
+    const schemas=[...head.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    check(schemas.length===1,file+': exactly one structured content entity');
+    let schema={};
+    try{schema=JSON.parse(schemas[0][1]);}catch{failures.push(file+': missing or invalid structured entity');}
+    check(schema['@context']==='https://schema.org'&&schema.url===expected&&schema.description===desc&&schema.inLanguage==='pt-BR',file+': structured entity metadata');
+    const authorId=base+'#vitoria-araujo';
+    if(file==='index.html'){
+      const person=schema.mainEntity||{};
+      check(schema['@type']==='ProfilePage'&&schema['@id']===base+'#profile'&&schema.name===title,file+': professional profile schema');
+      check(person['@type']==='Person'&&person['@id']===authorId&&person.name==='Vitória Araújo'&&person.url===base&&person.image===base+'assets/portrait-vitoria.webp',file+': profile identity and portrait');
+      check(person.sameAs?.includes('https://www.linkedin.com/in/vitoriaaraujo-produto/'),file+': existing LinkedIn identity');
+    }else{
+      check(schema['@type']==='Article'&&schema['@id']===expected+'#article'&&schema.mainEntityOfPage?.['@id']===expected&&schema.headline+' | Vitória Araújo'===title,file+': case article identity');
+      check(schema.author?.['@type']==='Person'&&schema.author?.['@id']===authorId&&schema.author?.name==='Vitória Araújo'&&schema.author?.url===base,file+': consistent case authorship');
+    }
     for(const key of ['og:title','og:description','og:type','og:locale','og:image:alt','twitter:title','twitter:description','twitter:image:alt'])one(key);
     check(one('og:image')===base+'og-image.jpg',file+': social image');
     check(one('twitter:image')===base+'og-image.jpg',file+': twitter image');

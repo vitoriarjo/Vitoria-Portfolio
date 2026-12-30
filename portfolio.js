@@ -6,6 +6,7 @@
   const views = [...document.querySelectorAll('.single-page-view')];
   const home = document.getElementById('page-home');
   if (!home || window.__portfolioLegacyRedirect) return;
+  const homeTitle = document.title;
 
   function setActiveView(view){
     views.forEach(v => {
@@ -27,7 +28,7 @@
 
   function showHome(anchor, updateTitle=true){
     setActiveView(home);
-    if (updateTitle) document.title = 'Vitória Araújo — Product Manager e Product Owner Sênior · Estratégia de Produto';
+    if (updateTitle) document.title = homeTitle;
     requestAnimationFrame(() => {
       if (anchor) {
         const el = document.getElementById(anchor);
@@ -48,7 +49,7 @@
     }
     setActiveView(view);
     const h1 = view.querySelector('h1');
-    document.title = h1 ? h1.textContent.trim() + ' — Vitória Araújo' : 'Vitória Araújo — Product Manager e Product Owner Sênior · Estratégia de Produto';
+    document.title = h1 ? h1.textContent.trim() + ' — Vitória Araújo' : homeTitle;
     window.scrollTo({top:0, behavior:'auto'});
     return true;
   }
@@ -62,7 +63,7 @@
 
     setActiveView(caseView);
     const h1 = caseView.querySelector('h1');
-    document.title = h1 ? h1.textContent.trim() + ' — Vitória Araújo' : 'Vitória Araújo — Product Manager e Product Owner Sênior · Estratégia de Produto';
+    document.title = h1 ? h1.textContent.trim() + ' — Vitória Araújo' : homeTitle;
 
     requestAnimationFrame(() => {
       target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});

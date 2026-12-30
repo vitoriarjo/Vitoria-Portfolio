@@ -198,6 +198,7 @@ async function inspectCase(page,slug,route,width){
     await run('home '+width,async()=>{
       await page.goto(url('index.html'),{waitUntil:'domcontentloaded'});
       await page.locator('#page-home.active h1').waitFor({state:'visible'});
+      assert.equal(await page.title(),await page.locator('meta[property="og:title"]').getAttribute('content'),'Home title matches public metadata after routing');
       assert.ok(await page.locator('.hero-microstats').isVisible(),'Career availability visible');
       assert.match(await page.locator('.hero-microstats').innerText(),/oportunidades remotas/);
       assert.ok(await page.locator('.hero-actions [data-track="contact-section-jump"]').isVisible(),'Hiring CTA visible');
